@@ -61,7 +61,10 @@ static SSL_CTX *context(const SSL_METHOD *method, const char *group)
 static int verified(SSL *tls, const char *expected)
 {
     const char *group = SSL_get0_group_name(tls);
-    return group && strcasecmp(group, expected) == 0 && !SSL_session_reused(tls);
+    return group && strcasecmp(group, expected) == 0 &&
+           SSL_version(tls) == TLS1_3_VERSION &&
+           strcmp(SSL_get_cipher_name(tls), SUITE) == 0 &&
+           !SSL_session_reused(tls);
 }
 
 static void serve(SSL_CTX *ctx, int listener, const char *group, int lifetime)
@@ -117,8 +120,8 @@ static struct sample measure(SSL_CTX *ctx, struct sockaddr_in address, const cha
                 snprintf(result.group, sizeof(result.group), "%s", actual);
             result.resumed = SSL_session_reused(tls);
             char ack;
-            if (!verified(tls, group))
-                result.status = "unexpected_group_or_resumption";
+            if (!verified(tls, group) || SSL_get_verify_result(tls) != X509_V_OK)
+                result.status = "unexpected_tls_parameters";
             else if (SSL_read(tls, &ack, 1) != 1 || ack != 'K')
                 result.status = "server_handshake_unconfirmed";
             else
@@ -139,8 +142,8 @@ int main(int argc, char **argv)
         puts(OpenSSL_version(OPENSSL_VERSION));
         return OpenSSL_version_num() >= 0x30500000L ? 0 : 1;
     }
-    if (argc != 6) {
-        fprintf(stderr, "Usage: %s GROUP CERT KEY WARMUP SAMPLES\n", argv[0]);
+    if (argc != 6 && argc != 7) {
+        fprintf(stderr, "Usage: %s GROUP CERT KEY WARMUP SAMPLES [SERVER_GROUP]\n", argv[0]);
         return 2;
     }
     check(OpenSSL_version_num() >= 0x30500000L, "OpenSSL 3.5 minimum");
@@ -149,7 +152,8 @@ int main(int argc, char **argv)
     int warmup = atoi(argv[4]);
     int count = atoi(argv[5]);
     check(warmup >= 0 && count > 0, "sample counts");
-    SSL_CTX *server = context(TLS_server_method(), group);
+    const char *server_group = argc == 7 ? argv[6] : group;
+    SSL_CTX *server = context(TLS_server_method(), server_group);
     check(SSL_CTX_set_num_tickets(server, 0), "disable TLS tickets");
     check(SSL_CTX_use_certificate_chain_file(server, argv[2]) &&
           SSL_CTX_use_PrivateKey_file(server, argv[3], SSL_FILETYPE_PEM) &&
@@ -176,7 +180,7 @@ int main(int argc, char **argv)
     check(pid >= 0, "fork");
     if (pid == 0) {
         close(lifetime[1]);
-        serve(server, listener, group, lifetime[0]);
+        serve(server, listener, server_group, lifetime[0]);
         _exit(0);
     }
     close(lifetime[0]);

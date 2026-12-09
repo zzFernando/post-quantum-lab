@@ -7,6 +7,8 @@ RUN apt-get update \
        ca-certificates gcc libc6-dev libssl-dev make openssl python3 \
     && rm -rf /var/lib/apt/lists/*
 
+RUN dpkg-query -W > /usr/local/share/pqlab-system-packages.tsv
+
 WORKDIR /lab
 ENV UV_PYTHON_DOWNLOADS=never MPLCONFIGDIR=/tmp/matplotlib
 COPY pyproject.toml uv.lock ./

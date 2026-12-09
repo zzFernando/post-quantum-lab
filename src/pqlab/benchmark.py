@@ -26,6 +26,16 @@ def run_command(*args):
     return subprocess.run(args, check=True, text=True, stdout=subprocess.PIPE).stdout.strip()
 
 
+def paired_orders(runs, seed):
+    rng = random.Random(seed)
+    for run in range(1, runs + 1, 2):
+        orders = [GROUPS, GROUPS[::-1]]
+        rng.shuffle(orders)
+        yield orders[0]
+        if run < runs:
+            yield orders[1]
+
+
 def environment():
     cpu = Path("/proc/cpuinfo")
     model = platform.processor()
@@ -47,14 +57,19 @@ def environment():
 def run_experiment(config, out, binary):
     binary = binary.resolve()
     native_version = run_command(binary, "--version")
-    cli_version = run_command("openssl", "version", "-a")
+    cli_version = run_command("openssl", "version", "-b", "-p")
+    source = Path(__file__).resolve().parents[2] / "benchmarks" / "tls.c"
+    packages = Path("/usr/local/share/pqlab-system-packages.tsv")
     metadata = {
         "schema_version": 1,
         "started_at_utc": datetime.now(timezone.utc).isoformat(),
         "config": config,
+        "ordering": "randomized blocks of two paired rounds",
         "environment": environment(),
         "openssl_native": native_version,
         "openssl_cli": cli_version,
+        "native_source_sha256": hashlib.sha256(source.read_bytes()).hexdigest(),
+        "system_packages": packages.read_text().splitlines() if packages.is_file() else None,
         "benchmark_sha256": hashlib.sha256(binary.read_bytes()).hexdigest(),
         "transport": "IPv4 loopback",
         "protocol": "TLSv1.3",
@@ -62,7 +77,6 @@ def run_experiment(config, out, binary):
         "authentication": "ECDSA P-256, SHA-256, trusted self-signed localhost certificate",
         "batches": [],
     }
-    rng = random.Random(config["seed"])
     out.mkdir(parents=True)
     with tempfile.TemporaryDirectory() as directory:
         cert = Path(directory) / "cert.pem"
@@ -79,9 +93,7 @@ def run_experiment(config, out, binary):
         with (out / "raw.csv").open("w", newline="") as stream:
             writer = csv.writer(stream)
             writer.writerow(FIELDS)
-            for run in range(1, config["runs"] + 1):
-                groups = list(GROUPS)
-                rng.shuffle(groups)
+            for run, groups in enumerate(paired_orders(config["runs"], config["seed"]), 1):
                 for order, group in enumerate(groups, 1):
                     output = run_command(
                         binary, group, cert, key, str(config["warmup"]), str(config["samples"])
