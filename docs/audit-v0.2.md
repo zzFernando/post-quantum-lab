@@ -88,3 +88,21 @@ cat results/campaign/analysis/coverage.json
 ```
 
 Verified analysis compares the evidence hashes, reconstructs wire measurements from PCAPs and checks completeness against the registered plan. It writes tables and figures from complete sessions and reports coverage for the entire campaign. The checked-in [initial progress snapshot](campaign-progress.json) has zero collected sessions. Runtime progress is always read from the results directory. The full campaign remains unrun.
+
+## Capture-identity amendment after the first campaign attempt
+
+The original qualification passed all 16 profiles at `ea46ab4`. In the first registered campaign attempt, six profiles completed and capture validation stopped on `r25-l0-b10-m1280`. Two TCP connections in the same capture reused the four-tuple while presenting different initial sequence numbers. The first was a warm-up. Replaying the retained PCAP showed that matching the measured sample by four-tuple alone selected traffic from that warm-up. No session from the interrupted campaign was accepted. Its original raw files, captures, and manifest remain in `results/campaign`.
+
+The corrected collector records a real-time capture window for each attempt and selects packets by that window and the four-tuple. Real-time timestamps only identify packets. The monotonic latency clock and timing boundaries are unchanged. Existing verified files retain their original interpretation. No sample counts, loss gates, candidate profiles, minimum gaps, precision target, primary estimand or eligibility rules changed. Exact source and binary identity are recorded separately for the amended run. Requalify the corrected binary before collecting any results for the amended campaign. An invalid or discontinuous capture clock must fail validation.
+
+Use new directories to preserve the original attempt without blending executable revisions:
+
+```sh
+./infrastructure/prepare-network-host
+mkdir -p results/qualification-wire-v2 results/campaign-wire-v2
+sudo env PYTHONPATH=src .venv/bin/python -m pqlab.network \
+  --out results/qualification-wire-v2 --purpose qualification --session 1
+make network-analyze NETWORK_OUT=results/qualification-wire-v2 NETWORK_ANALYZE_ARGS=--verify-captures
+```
+
+After reviewing the verified qualification, start the unchanged registered design in `results/campaign-wire-v2`. Keep the earlier attempt in the retention ledger when reporting campaign history.

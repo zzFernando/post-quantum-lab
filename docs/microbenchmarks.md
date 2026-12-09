@@ -18,3 +18,16 @@ Plots show each batch median, with the process batch as the unit of replication.
 - [OpenSSL EVP_PKEY ML-KEM](https://docs.openssl.org/3.5/man7/EVP_PKEY-ML-KEM/)
 - [OpenSSL EVP_PKEY encapsulation API](https://docs.openssl.org/3.5/man3/EVP_PKEY_encapsulate/)
 - [RFC 10024](https://www.rfc-editor.org/rfc/rfc10024.html)
+
+## Hosted validation measurements
+
+The [CI run](https://github.com/zzFernando/post-quantum-lab/actions/runs/48403288752) collected 96,000 positive-duration native call records in 72 batches on an Intel Xeon 6975P-C runner with OpenSSL 3.5.5. The median of the 12 batch medians was 27.588 µs for X25519 derivation and 45.858 µs for P-256 derivation. ML-KEM-768 encapsulation and decapsulation were 21.966 µs and 34.059 µs. The hybrid provider's corresponding medians were 81.790 µs and 63.814 µs. These timings describe the measured native calls under CI conditions. ECDH derivation and KEM encapsulation remain different operations.
+
+The [raw CSV](data/v0.3/raw.csv.gz), [metadata](data/v0.3/metadata.json), and [batch summary](data/v0.3/summary.csv) retain the test run with the source from PR #3. Regenerate the summary and figures with the locked environment.
+
+```sh
+run_dir=$(mktemp -d)
+gzip -dc docs/data/v0.3/raw.csv.gz > "$run_dir/raw.csv"
+cp docs/data/v0.3/metadata.json "$run_dir/"
+make primitives-analyze PRIMITIVE_OUT="$run_dir"
+```
