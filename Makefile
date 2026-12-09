@@ -47,3 +47,17 @@ primitives: .build/primitives
 
 primitives-analyze:
 	$(RUN) -m pqlab.primitives analyze "$(PRIMITIVE_OUT)"
+
+SIGNATURE_OUT ?= results/signatures
+SIGNATURE_ARGS ?= --runs 6 --samples 20 --warmup 3
+
+.PHONY: signatures signatures-analyze
+.build/signatures: benchmarks/signatures.c
+	mkdir -p .build
+	$(CC) $(CPPFLAGS) $(CFLAGS) -O2 -Wall -Wextra -std=c11 $< $(LDFLAGS) $(OPENSSL_LIBS) -o $@
+
+signatures: .build/signatures
+	$(RUN) -m pqlab.primitives collect "$(SIGNATURE_OUT)" --suite signatures $(SIGNATURE_ARGS)
+
+signatures-analyze:
+	$(RUN) -m pqlab.primitives analyze "$(SIGNATURE_OUT)"
