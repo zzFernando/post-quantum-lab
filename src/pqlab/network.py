@@ -27,7 +27,7 @@ def collect_wire(testbed, directory):
     stream = (directory / "wire.csv").open("w", newline="")
     writer = csv.DictWriter(stream, fieldnames=(
         "run", "order", "group", "sample", "status", "client_port", "server_port",
-        "client_bio_bytes", "server_bio_bytes", *wire.FIELDS,
+        "client_bio_bytes", "server_bio_bytes", "capture_start_ns", "capture_end_ns", *wire.FIELDS,
     ))
     writer.writeheader()
 
@@ -46,21 +46,16 @@ def collect_wire(testbed, directory):
             time.sleep(0.1)
         flows = wire.read_flows(paths)
         header, *rows = list(csv.reader(output.stdout.splitlines()))
-        seen = set()
         for index, row in enumerate(rows, 1):
             status = row[0]
-            client_port, sent, received, server_port = map(int, row[5:])
-            ports = client_port, server_port
-            if client_port and ports in seen:
-                raise ValueError("Native TLS samples reused a captured TCP tuple")
-            if client_port:
-                seen.add(ports)
+            client_port, sent, received, server_port, start, end = map(int, row[5:])
+            segments = wire.capture_window(flows.get((client_port, server_port), []), start, end)
             success = status == "ok"
-            data = wire.measure_flow(flows.get(ports, []), (sent, received), args[1], success)
+            data = wire.measure_flow(segments, (sent, received), args[1], success)
             writer.writerow(dict(
                 run=run, order=order, group=args[1], sample=index, status=status,
                 client_port=client_port, server_port=server_port,
-                client_bio_bytes=sent, server_bio_bytes=received, **data,
+                client_bio_bytes=sent, server_bio_bytes=received, capture_start_ns=start, capture_end_ns=end, **data,
             ))
         stream.flush()
         return "\n".join([",".join(header), *(",".join(row[:5]) for row in rows)])

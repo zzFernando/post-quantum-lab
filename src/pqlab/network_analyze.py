@@ -14,7 +14,7 @@ from pqlab.analyze import median_interval, plt, save, summarize, write_table
 from pqlab.benchmark import GROUPS, paired_orders
 from pqlab.campaign import inventory, verify_seal
 from pqlab.network_design import matrix, validate_plan
-from pqlab.wire import FIELDS, measure_flow, read_flows
+from pqlab.wire import FIELDS, capture_window, measure_flow, read_flows
 
 LATENCY = "connection_p50_ms"
 METRICS = (LATENCY, "handshake_p50_ms", "handshakes_per_second", "failure_percent", *FIELDS)
@@ -46,7 +46,11 @@ def wire_batches(directory, condition, samples, verify_captures=False):
                     ])
                 ports = tuple(int(row[field]) for field in ("client_port", "server_port"))
                 limits = tuple(int(row[field]) for field in ("client_bio_bytes", "server_bio_bytes"))
-                captured = measure_flow(flows.get(ports, []), limits, group, status == "ok")
+                segments = flows.get(ports, [])
+                if "capture_start_ns" in row:
+                    segments = capture_window(segments, int(row["capture_start_ns"]),
+                                              int(row["capture_end_ns"]))
+                captured = measure_flow(segments, limits, group, status == "ok")
                 if any(str(captured.get(field, "")) != row[field] for field in FIELDS):
                     raise ValueError(f"Capture-derived metric mismatch in {condition}, run {run}, row {index}")
             if status == "ok":

@@ -104,12 +104,21 @@ static void serve(SSL_CTX *ctx, int listener, const char *group, int lifetime)
     }
 }
 
+static uint64_t capture_clock_ns(void)
+{
+    struct timespec ts;
+    check(clock_gettime(CLOCK_REALTIME, &ts) == 0, "capture clock");
+    return (uint64_t)ts.tv_sec * UINT64_C(1000000000) + (uint64_t)ts.tv_nsec;
+}
+
 struct sample {
     double connection_ms;
     double handshake_ms;
     const char *status;
     char group[64];
     int resumed;
+    uint64_t capture_start_ns;
+    uint64_t capture_end_ns;
     unsigned int client_port;
     uint64_t client_bytes;
     uint64_t server_bytes;
@@ -124,6 +133,8 @@ static struct sample measure(SSL_CTX *ctx, struct sockaddr_in address, const cha
     SSL *tls = SSL_new(ctx);
     check(tls && SSL_set_fd(tls, fd) && SSL_set1_host(tls, "localhost"),
           "client SSL setup");
+    if (wire)
+        result.capture_start_ns = capture_clock_ns();
     double start = timestamp();
     if (connect(fd, (struct sockaddr *)&address, sizeof(address)) == 0) {
         double tcp_done = timestamp();
@@ -152,6 +163,7 @@ static struct sample measure(SSL_CTX *ctx, struct sockaddr_in address, const cha
         }
     }
     if (wire) {
+        result.capture_end_ns = capture_clock_ns();
         struct sockaddr_in local = {0};
         socklen_t length = sizeof(local);
         check(getsockname(fd, (struct sockaddr *)&local, &length) == 0, "client address");
@@ -248,8 +260,9 @@ int main(int argc, char **argv)
         printf("%s,%s,%d,%.9f,%.9f", row.status, row.group, row.resumed,
                row.connection_ms, row.handshake_ms);
         if (network)
-            printf(",%u,%llu,%llu,%u", row.client_port, (unsigned long long)row.client_bytes,
-                   (unsigned long long)row.server_bytes, ntohs(address.sin_port));
+            printf(",%u,%llu,%llu,%u,%llu,%llu", row.client_port, (unsigned long long)row.client_bytes,
+                   (unsigned long long)row.server_bytes, ntohs(address.sin_port),
+                   (unsigned long long)row.capture_start_ns, (unsigned long long)row.capture_end_ns);
         putchar('\n');
     }
     free(samples);
