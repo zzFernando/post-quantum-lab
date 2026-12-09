@@ -36,11 +36,14 @@ jobs:
             ip -br link show > /tmp/links.before
             make network NETWORK_OUT=results/network-ci NETWORK_ARGS="--stage rtt --profile r25-l0-b1000-m1500 --config configs/network-smoke.toml"
             make network-analyze NETWORK_OUT=results/network-ci
+            make network NETWORK_OUT=results/network-ci/stress NETWORK_ARGS="--stage stress --config configs/network-smoke.toml"
+            make network-analyze NETWORK_OUT=results/network-ci/stress
             test -z "$(ip netns list)"
             ip -br link show > /tmp/links.after
             diff -u /tmp/links.before /tmp/links.after
             test "$(find results/network-ci/analysis -name "*.svg" | wc -l)" -eq 6
             test "$(find results/network-ci/analysis -name "*.png" | wc -l)" -eq 6
+            test -s results/network-ci/stress/analysis/handshake_bytes.svg
           '
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always()
