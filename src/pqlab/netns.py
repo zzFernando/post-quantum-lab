@@ -31,24 +31,57 @@ def ping_measurements(text):
     return sent, replies, float(timing[1])
 
 
+def binomial_lower(n, k, p):
+    """Inclusive lower tail, used only on the side nearer zero."""
+    log_p, log_q = math.log(p), math.log1p(-p)
+    log_mass = (math.lgamma(n + 1) - math.lgamma(k + 1) - math.lgamma(n - k + 1)
+                + k * log_p + (n - k) * log_q)
+    total = relative = 1.0
+    for i in range(k, 0, -1):
+        relative *= i * (1 - p) / ((n - i + 1) * p)
+        total += relative
+        if relative < 1e-16 * total:
+            break
+    return math.exp(log_mass) * total
+
+
 def validate_ping(sent, replies, mean_rtt, rtt, loss):
-    if not 0 <= replies <= sent or sent <= 0:
-        raise ValueError("Invalid ping probe counts")
-    observed = 1 - replies / sent
+    if not 0 <= replies <= sent or sent <= 0 or not math.isfinite(mean_rtt):
+        raise ValueError("Invalid ping probe statistics")
+    dropped = sent - replies
+    observed = dropped / sent
     expected = 1 - (1 - loss / 100) ** 2
-    # Approximate 99.9% Wilson acceptance about the observed proportion.
-    z = 3.29
-    denominator = 1 + z*z/sent
-    center = (observed + z*z/(2*sent)) / denominator
-    radius = z * math.sqrt(observed*(1-observed)/sent + z*z/(4*sent*sent)) / denominator
-    if (loss == 0 and replies != sent) or (loss > 0 and (
-        replies == sent or not max(0, center - radius) <= expected <= center + radius
-    )):
-        raise ValueError(f"Probe loss outside acceptance range: {observed:.3%}, target {expected:.3%}")
+    if not loss:
+        p_value = 0.0 if dropped else 1.0
+    elif dropped <= sent * expected:
+        p_value = min(1.0, 2 * binomial_lower(sent, dropped, expected))
+    else:
+        p_value = min(1.0, 2 * binomial_lower(sent, replies, 1 - expected))
+    if p_value < 0.001:
+        raise ValueError(f"Probe loss outside acceptance range: {dropped}/{sent}, "
+                         f"target {expected:.3%}, exact p={p_value:.6g}")
     if abs(mean_rtt - rtt) > max(2, rtt * 0.15):
         raise ValueError(f"Probe RTT outside acceptance range: {mean_rtt} ms, target {rtt} ms")
     return {"sent": sent, "received": replies, "mean_rtt_ms": mean_rtt,
-            "observed_roundtrip_loss": observed, "target_roundtrip_loss": expected}
+            "observed_roundtrip_loss": observed, "target_roundtrip_loss": expected,
+            "loss_p_value": p_value, "loss_rejection_alpha": 0.001}
+
+
+def check_qdisc(qdiscs, profile):
+    for device, items in qdiscs.items():
+        roots = [q for q in items if q.get("root")]
+        if len(roots) != 1 or roots[0]["kind"] != "netem":
+            raise ValueError(f"Missing isolated root netem on {device}")
+        options = roots[0]["options"]
+        delay = options.get("delay", {})
+        loss = options.get("loss-random", {})
+        observed = (delay.get("delay", 0), loss.get("loss", 0), options["rate"]["rate"])
+        expected = (profile.rtt / 2000, profile.loss / 100, profile.rate * 125000)
+        if (not all(math.isclose(a, b, rel_tol=0.001, abs_tol=1e-8)
+                    for a, b in zip(observed, expected))
+                or options["limit"] != 30000 or any((delay.get("jitter"),
+                    delay.get("correlation"), loss.get("correlation")))):
+            raise ValueError(f"Unexpected netem options on {device}: {options}")
 
 
 class Testbed:
@@ -92,24 +125,32 @@ class Testbed:
 
     def check_isolation(self, mtu):
         evidence = {}
-        for ns, expected in ((self.client, {"edge"}), (self.server, {"edge"}),
-                             (self.router, {"from-c", "from-s"})):
+        left, right = "192.0.2.0/30", "198.51.100.0/30"
+        topology = (
+            (self.client, {"edge"}, {(left, "edge", None), (right, "edge", CLIENT_GATEWAY)}),
+            (self.server, {"edge"}, {(right, "edge", None), (left, "edge", SERVER_GATEWAY)}),
+            (self.router, {"from-c", "from-s"}, {(left, "from-c", None), (right, "from-s", None)}),
+        )
+        for ns, expected, expected_routes in topology:
             links = json.loads(self.ip(ns, "-j", "link", "show"))
-            routes = json.loads(self.ip(ns, "-j", "route", "show"))
+            routes = json.loads(self.ip(ns, "-j", "route", "show", "table", "main"))
             observed = {link["ifname"]: link["mtu"] for link in links if link["ifname"] != "lo"}
-            if observed != dict.fromkeys(expected, mtu) or {
-                route.get("dst") for route in routes
-            } != {"192.0.2.0/30", "198.51.100.0/30"}:
+            actual_routes = {(route.get("dst"), route.get("dev"), route.get("gateway"))
+                             for route in routes}
+            if (observed != dict.fromkeys(expected, mtu) or actual_routes != expected_routes
+                    or len(routes) != len(expected_routes)):
                 raise ValueError("Unexpected interface, MTU or route in the isolated topology")
             if json.loads(self.ip(ns, "-6", "-j", "route", "show", "default")):
                 raise ValueError("Unexpected IPv6 default route in isolated topology")
             evidence[ns.rsplit("-", 1)[-1]] = {"links": observed, "routes": routes}
         self.inside(self.client, "ping", "-4", "-c", "2", "-W", "2", "-M", "do",
                     "-s", str(mtu - 28), SERVER)
-        oversized = self.inside(self.client, "ping", "-4", "-c", "1", "-W", "1", "-M", "do",
-                                "-s", str(mtu - 27), SERVER, check=False)
-        sent, received = re.search(r"(\d+) packets transmitted, (\d+) received", oversized).groups()
-        if int(sent) != 1 or int(received):
+        oversize = command("ip", "netns", "exec", self.client, "ping", "-4", "-c", "1",
+                           "-W", "1", "-M", "do", "-s", str(mtu - 27), SERVER, check=False)
+        oversized = oversize.stdout + oversize.stderr
+        if not re.search(r"1 packets transmitted, 0 received", oversized) or not re.search(
+            r"message too long|mtu", oversized, re.I
+        ):
             raise ValueError("Oversized don't-fragment probe did not fail")
         return evidence
 
@@ -175,12 +216,14 @@ class Testbed:
             if observed[0] != count:
                 raise ValueError("Ping did not transmit the prespecified number of probes")
             validation[name] = validate_ping(*observed, profile.rtt, profile.loss)
+        return {"isolation": isolation, "rate_only_calibration": rates, "ping": validation,
+                "qdiscs": self.qdiscs(profile)}
+
+    def qdiscs(self, profile):
         qdiscs = {dev: json.loads(self.inside(self.router, "tc", "-s", "-j", "qdisc",
                                              "show", "dev", dev)) for dev in ("from-c", "from-s")}
-        if any(not any(q["kind"] == "netem" and q.get("root") for q in qs) for qs in qdiscs.values()):
-            raise ValueError("Missing isolated root netem qdisc")
-        return {"isolation": isolation, "rate_only_calibration": rates, "ping": validation,
-                "qdiscs": qdiscs}
+        check_qdisc(qdiscs, profile)
+        return qdiscs
 
     @contextmanager
     def capture(self, device, path):
@@ -189,6 +232,7 @@ class Testbed:
              "--time-stamp-precision=nano", "-i", device, "-s", "0", "-w", str(path),
              "ip", "and", "tcp", "and", "host", CLIENT, "and", "host", SERVER],
             stdout=subprocess.DEVNULL, stderr=subprocess.PIPE,
+            env={**os.environ, "LC_ALL": "C"},
         ) as process:
             started = b""
             deadline = time.monotonic() + 5

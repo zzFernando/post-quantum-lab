@@ -55,3 +55,5 @@ The [v0.1 audit](docs/audit-v0.1.md) reports the absolute and relative effects, 
 ## Network impact and experimental replication
 
 The [network methodology](docs/network-impact.md) describes the staged RTT, loss, bandwidth, and MTU treatments, the independent-session precision plan, and the packet capture and analysis commands. The routed experiment requires a disposable Linux environment with namespace and traffic-control privileges. Its loopback replication mode runs without elevated privileges.
+
+The [v0.2 pre-release audit and runbook](docs/audit-v0.2.md) provides the host preparation, qualification, campaign resume, and evidence retention commands.

@@ -35,9 +35,9 @@ jobs:
           docker run --rm --privileged --network none -v "$PWD/results:/lab/results" pqlab-network sh -ec '
             ip -br link show > /tmp/links.before
             make network NETWORK_OUT=results/network-ci NETWORK_ARGS="--stage rtt --profile r25-l0-b1000-m1500 --config configs/network-smoke.toml"
-            make network-analyze NETWORK_OUT=results/network-ci
+            make network-analyze NETWORK_OUT=results/network-ci NETWORK_ANALYZE_ARGS=--verify-captures
             make network NETWORK_OUT=results/network-ci/stress NETWORK_ARGS="--stage stress --config configs/network-smoke.toml"
-            make network-analyze NETWORK_OUT=results/network-ci/stress
+            make network-analyze NETWORK_OUT=results/network-ci/stress NETWORK_ANALYZE_ARGS=--verify-captures
             test -z "$(ip netns list)"
             ip -br link show > /tmp/links.after
             diff -u /tmp/links.before /tmp/links.after

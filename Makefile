@@ -25,10 +25,11 @@ analyze:
 NETWORK_OUT ?= results/network
 SESSION ?= 1
 NETWORK_ARGS ?=
+NETWORK_ANALYZE_ARGS ?=
 
 .PHONY: network network-analyze
 network: .build/tls
 	$(RUN) -m pqlab.network --out "$(NETWORK_OUT)" --session "$(SESSION)" $(NETWORK_ARGS)
 
 network-analyze:
-	$(RUN) -m pqlab.network_analyze "$(NETWORK_OUT)"
+	$(RUN) -m pqlab.network_analyze "$(NETWORK_OUT)" $(NETWORK_ANALYZE_ARGS)

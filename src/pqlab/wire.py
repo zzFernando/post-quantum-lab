@@ -36,6 +36,8 @@ def read_flows(paths):
                 ip = dpkt.ethernet.Ethernet(packet).data
                 if not isinstance(ip, dpkt.ip.IP) or {ip.src, ip.dst} != addresses:
                     continue
+                if ip.len != len(ip):
+                    raise ValueError("Truncated IPv4 packet in full-length capture")
                 if ip.offset or ip.mf:
                     raise ValueError("Unexpected IPv4 fragmentation in TCP capture")
                 tcp = ip.data
@@ -104,6 +106,8 @@ def measure_flow(segments, limits, group, success):
         direction = segment.client
         syn = bool(segment.flags & dpkt.tcp.TH_SYN)
         if syn:
+            if bool(segment.flags & dpkt.tcp.TH_ACK) == direction:
+                raise ValueError("Invalid TCP handshake flags for capture direction")
             origin = (segment.seq + 1) & 0xffffffff
             if direction in origins:
                 if origins[direction] != origin:
