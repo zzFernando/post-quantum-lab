@@ -25,7 +25,9 @@ jobs:
         with:
           persist-credentials: false
       - name: Build native toolchain and locked analysis environment
-        run: docker build -f infrastructure/Dockerfile -t pqlab .
+        run: |
+          sha256sum -c docs/DATA_SHA256SUMS
+          docker build -f infrastructure/Dockerfile -t pqlab .
       - name: Run regressions, replicate native benchmarks, and regenerate archived summaries
         run: |
           mkdir -p results/review
