@@ -1,0 +1,53 @@
+name: Network namespace integration
+
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/network.yml'
+      - 'benchmarks/**'
+      - 'configs/network*.toml'
+      - 'infrastructure/**'
+      - 'src/**'
+      - 'tests/**'
+      - 'pyproject.toml'
+      - 'uv.lock'
+      - 'Makefile'
+
+permissions:
+  contents: read
+
+jobs:
+  network:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+      - name: Build benchmark and network tooling images
+        run: |
+          docker build -f infrastructure/Dockerfile -t pqlab .
+          docker build -f infrastructure/network.Dockerfile -t pqlab-network .
+      - name: Run isolated netem and packet-capture smoke
+        run: |
+          sudo modprobe sch_netem
+          mkdir -p results
+          docker run --rm --privileged --network none -v "$PWD/results:/lab/results" pqlab-network sh -ec '
+            ip -br link show > /tmp/links.before
+            make network NETWORK_OUT=results/network-ci NETWORK_ARGS="--stage rtt --profile r25-l0-b1000-m1500 --config configs/network-smoke.toml"
+            make network-analyze NETWORK_OUT=results/network-ci NETWORK_ANALYZE_ARGS=--verify-captures
+            make network NETWORK_OUT=results/network-ci/stress NETWORK_ARGS="--stage stress --config configs/network-smoke.toml"
+            make network-analyze NETWORK_OUT=results/network-ci/stress NETWORK_ANALYZE_ARGS=--verify-captures
+            test -z "$(ip netns list)"
+            ip -br link show > /tmp/links.after
+            diff -u /tmp/links.before /tmp/links.after
+            test "$(find results/network-ci/analysis -name "*.svg" | wc -l)" -eq 6
+            test "$(find results/network-ci/analysis -name "*.png" | wc -l)" -eq 6
+            test -s results/network-ci/stress/analysis/handshake_bytes.svg
+          '
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: network-smoke
+          path: results/network-ci/
+          if-no-files-found: warn

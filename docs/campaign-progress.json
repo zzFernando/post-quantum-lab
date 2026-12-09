@@ -1,0 +1,95 @@
+{
+  "purpose": "campaign",
+  "registered_sessions": 12,
+  "registered_conditions": [
+    "r0-l0-b1000-m1500",
+    "r10-l0-b1000-m1500",
+    "r100-l0-b1000-m1500",
+    "r100-l0.1-b1000-m1500",
+    "r100-l1-b10-m1280",
+    "r100-l1-b1000-m1500",
+    "r200-l0-b1000-m1500",
+    "r25-l0-b10-m1280",
+    "r25-l0-b10-m1500",
+    "r25-l0-b100-m1280",
+    "r25-l0-b100-m1500",
+    "r25-l0-b1000-m1280",
+    "r25-l0-b1000-m1500",
+    "r25-l0.1-b1000-m1500",
+    "r25-l1-b1000-m1500",
+    "r50-l0-b1000-m1500"
+  ],
+  "plan": {
+    "sessions": 12,
+    "min_gap_seconds": 900,
+    "rounds": 4,
+    "samples": 50,
+    "warmup": 5,
+    "seed": 10024,
+    "precision_ms": 1.0,
+    "loss_probes": 4000
+  },
+  "completed_sessions": 0,
+  "slots": [
+    {
+      "session": 1,
+      "state": "planned",
+      "attempts": []
+    },
+    {
+      "session": 2,
+      "state": "planned",
+      "attempts": []
+    },
+    {
+      "session": 3,
+      "state": "planned",
+      "attempts": []
+    },
+    {
+      "session": 4,
+      "state": "planned",
+      "attempts": []
+    },
+    {
+      "session": 5,
+      "state": "planned",
+      "attempts": []
+    },
+    {
+      "session": 6,
+      "state": "planned",
+      "attempts": []
+    },
+    {
+      "session": 7,
+      "state": "planned",
+      "attempts": []
+    },
+    {
+      "session": 8,
+      "state": "planned",
+      "attempts": []
+    },
+    {
+      "session": 9,
+      "state": "planned",
+      "attempts": []
+    },
+    {
+      "session": 10,
+      "state": "planned",
+      "attempts": []
+    },
+    {
+      "session": 11,
+      "state": "planned",
+      "attempts": []
+    },
+    {
+      "session": 12,
+      "state": "planned",
+      "attempts": []
+    }
+  ]
+}

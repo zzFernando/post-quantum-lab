@@ -1,0 +1,8 @@
+sessions = 6
+min_gap_seconds = 1
+rounds = 2
+samples = 3
+warmup = 1
+seed = 10024
+precision_ms = 1.0
+loss_probes = 4000

@@ -1,0 +1,17 @@
+#!/bin/sh
+set -eu
+cd "$(dirname "$0")/.."
+for tool in make cc uv openssl; do
+    if ! command -v "$tool" >/dev/null 2>&1; then
+        printf 'Required build tool is unavailable: %s\n' "$tool" >&2
+        exit 1
+    fi
+done
+make setup
+make test
+mkdir -p results
+if [ "$(id -u)" -eq 0 ]; then
+    env PYTHONPATH=src .venv/bin/python -m pqlab.host_check --validate --out results
+else
+    sudo env PYTHONPATH=src .venv/bin/python -m pqlab.host_check --validate --out results
+fi

@@ -51,3 +51,9 @@ Results generated on your machine are ignored by Git. See the [experimental meth
 ## Audit results
 
 The [v0.1 audit](docs/audit-v0.1.md) reports the absolute and relative effects, confidence intervals, and data regeneration commands. The benchmark measures one sequential connection stream on a single machine. Network RTT, packet loss, production certificate chains and concurrent load can change the observed cost.
+
+## Network impact and experimental replication
+
+The [network methodology](docs/network-impact.md) describes the staged RTT, loss, bandwidth, and MTU treatments, the independent-session precision plan, and the packet capture and analysis commands. The routed experiment requires a disposable Linux environment with namespace and traffic-control privileges. Its loopback replication mode runs without elevated privileges.
+
+The [v0.2 pre-release audit and runbook](docs/audit-v0.2.md) provides the host preparation, qualification, campaign resume, and evidence retention commands.
