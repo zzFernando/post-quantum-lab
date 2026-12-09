@@ -1,0 +1,46 @@
+name: Cross-architecture scientific review
+
+on:
+  pull_request:
+  push:
+    tags: [v1.0.0]
+
+permissions:
+  contents: read
+
+jobs:
+  reproducibility:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: ubuntu-24.04
+            arch: x86-64
+          - runner: ubuntu-24.04-arm
+            arch: ARM64
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          persist-credentials: false
+      - name: Build native toolchain and locked analysis environment
+        run: docker build -f infrastructure/Dockerfile -t pqlab .
+      - name: Run regressions, replicate native benchmarks, and regenerate archived summaries
+        run: |
+          mkdir -p results/review
+          docker run --rm --network none -e UV_NO_SYNC=1 -e PYTHONPATH=src \
+            -v "$PWD/results/review:/lab/results/review" pqlab sh -ec '
+              make test
+              make primitives PRIMITIVE_OUT=results/review/primitives-live PRIMITIVE_ARGS="--runs 6 --samples 200 --warmup 20"
+              make primitives-analyze PRIMITIVE_OUT=results/review/primitives-live
+              make signatures SIGNATURE_OUT=results/review/signatures-live SIGNATURE_ARGS="--runs 6 --samples 10 --warmup 2"
+              make signatures-analyze SIGNATURE_OUT=results/review/signatures-live
+              uv run --locked python infrastructure/validate_archives.py results/review
+            '
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always()
+        with:
+          name: scientific-review-${{ matrix.arch }}
+          path: results/review/
+          if-no-files-found: warn

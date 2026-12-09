@@ -18,3 +18,11 @@ Read this file with EXECUTION_PLAN.md before resuming. The state below records o
 2. Interactive sudo is required on the Linux desktop for replacement qualification. Follow the capture-identity amendment in audit-v0.2.md. Use the new qualification and campaign directories. Never retry or discard the old attempt silently.
 3. Preserve, verify and document the experiment datasets in later milestone PRs. Continue dashboard and report preparation without relying on unavailable campaign findings.
 4. Recheck the amended campaign against its registered design and replay all captures after collection. Inspect uncertainty and precision results before merging PR #2.
+
+## Later milestone checkpoints
+
+- v0.3 evidence contains 96,000 timed records in 72 hosted batches. v0.4 evidence contains 3,240 timed records in 54 hosted batches. Both raw archives and dataset metadata are retained.
+- The v0.5 local TLS integration now handles the two OpenSSL group reporting forms. The parser correction passed its focused regression.
+- PR #6 builds a measurement-driven explorer and has a Chromium filter and mobile-layout test. Tags gate the Pages deployment.
+- The consolidated report and external drafts are prepared in the review branch. Their scope still awaits network campaign evidence. No drafts have been published externally.
+- The cross-architecture workflow runs native experiments and archive regeneration on x86-64 and ARM64. Inspect the resulting artifact and CI status before claiming cross-architecture validation.
