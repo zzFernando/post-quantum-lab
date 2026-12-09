@@ -37,6 +37,7 @@ Use a disposable Linux machine with OpenSSL 3.5+, the v0.1 build requirements, a
 
 ```sh
 make setup
+mkdir -p results/network
 sudo env PYTHONPATH=src .venv/bin/python -m pqlab.network \
   --out results/network --session 1 --stage all
 # Run sessions 2 through 12 separately at the prespecified cadence.
@@ -45,7 +46,7 @@ make network-analyze NETWORK_OUT=results/network
 
 For unprivileged session collection, use `make network NETWORK_OUT=results/replication SESSION=1 NETWORK_ARGS="--stage loopback"`. For a tooling smoke use `--config configs/network-smoke.toml --stage rtt --profile r25-l0-b1000-m1500` in a separate results directory. Smoke settings validate the pipeline and do not support publishable inference.
 
-Each session records clock times, CPU frequency by policy, thermal zones, load averages, architecture and OpenSSL build information where exposed. These are session-boundary snapshots, so brief frequency or temperature excursions can be missed. Each condition stores raw CSV, paired-batch metadata, preflight evidence, per-direction PCAPs and joined wire metrics. Analysis exports session and condition CSVs, overhead by RTT, ECDFs, selected degradation heatmaps, handshake-byte comparisons, sequential throughput, and uncertainty by independent session. Missing treatments remain unmeasured and are never imputed. Figures are exported as SVG and PNG. Plot subsets depend on available measured conditions.
+Each session records clock times, CPU frequency by policy, thermal zones and supported CPU hardware-monitor sensors, load averages, architecture and OpenSSL build information where exposed. These are session-boundary snapshots, so brief frequency or temperature excursions can be missed. Each condition stores raw CSV, paired-batch metadata, preflight evidence, per-direction PCAPs and joined wire metrics. Analysis exports session and condition CSVs, overhead by RTT, ECDFs, selected degradation heatmaps, handshake-byte comparisons, sequential throughput, and uncertainty by independent session. Missing treatments remain unmeasured and are never imputed. Figures are exported as SVG and PNG. Plot subsets depend on available measured conditions.
 
 ## Validation and limits
 

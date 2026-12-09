@@ -78,6 +78,19 @@ def read_sensors(pattern, divisor):
     return values
 
 
+def cpu_temperatures():
+    values = {}
+    for path in sorted(Path("/sys/class/hwmon").glob("hwmon*/temp*_input")):
+        try:
+            driver = (path.parent / "name").read_text().strip()
+            if driver not in {"coretemp", "k10temp", "zenpower", "cpu_thermal"}:
+                continue
+            values[f"{driver}:{path.parent.name}:{path.stem}"] = int(path.read_text()) / 1000
+        except (OSError, ValueError):
+            continue
+    return values
+
+
 def runtime():
     return {
         **environment(),
@@ -86,5 +99,6 @@ def runtime():
             "devices/system/cpu/cpufreq/policy*/scaling_cur_freq", 1000
         ),
         "temperature_c_by_thermal_zone": read_sensors("class/thermal/thermal_zone*/temp", 1000),
+        "cpu_temperature_c_by_hwmon": cpu_temperatures(),
         "openssl_cli_build": run_command("openssl", "version", "-v", "-b", "-p", "-o"),
     }

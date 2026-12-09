@@ -11,6 +11,7 @@ import os
 from pathlib import Path
 import signal
 import subprocess
+import time
 import tomllib
 
 from pqlab import wire
@@ -49,6 +50,9 @@ def collect_wire(testbed, directory):
                        f"/run/netns/{testbed.server}", wire.SERVER]
             output = subprocess.run(execute, check=True, text=True, capture_output=True,
                                     timeout=15 * (int(args[-1]) + int(args[-2])) + 30)
+            (captures / f"run-{run:03d}-order-{order}-native.csv").write_text(output.stdout)
+            # Give capture readers time to drain after the measured process exits.
+            time.sleep(0.1)
         flows = wire.read_flows(paths)
         header, *rows = list(csv.reader(output.stdout.splitlines()))
         seen = set()

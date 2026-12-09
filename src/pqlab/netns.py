@@ -32,6 +32,8 @@ def ping_measurements(text):
 
 
 def validate_ping(sent, replies, mean_rtt, rtt, loss):
+    if not 0 <= replies <= sent or sent <= 0:
+        raise ValueError("Invalid ping probe counts")
     observed = 1 - replies / sent
     expected = 1 - (1 - loss / 100) ** 2
     # Approximate 99.9% Wilson acceptance about the observed proportion.
@@ -169,7 +171,10 @@ class Testbed:
                                  ("server_to_client", self.server, CLIENT)):
             observed = self.inside(ns, "ping", "-4", "-q", "-c", str(count),
                                    "-i", interval, "-W", "2", target, check=False)
-            validation[name] = validate_ping(*ping_measurements(observed), profile.rtt, profile.loss)
+            observed = ping_measurements(observed)
+            if observed[0] != count:
+                raise ValueError("Ping did not transmit the prespecified number of probes")
+            validation[name] = validate_ping(*observed, profile.rtt, profile.loss)
         qdiscs = {dev: json.loads(self.inside(self.router, "tc", "-s", "-j", "qdisc",
                                              "show", "dev", dev)) for dev in ("from-c", "from-s")}
         if any(not any(q["kind"] == "netem" and q.get("root") for q in qs) for qs in qdiscs.values()):
@@ -180,7 +185,7 @@ class Testbed:
     @contextmanager
     def capture(self, device, path):
         with subprocess.Popen(
-            ["ip", "netns", "exec", self.router, "tcpdump", "-Z", "root", "-Q", "in", "-U",
+            ["ip", "netns", "exec", self.router, "tcpdump", "-Z", "root", "-Q", "in", "-U", "--immediate-mode",
              "--time-stamp-precision=nano", "-i", device, "-s", "0", "-w", str(path),
              "ip", "and", "tcp", "and", "host", CLIENT, "and", "host", SERVER],
             stdout=subprocess.DEVNULL, stderr=subprocess.PIPE,

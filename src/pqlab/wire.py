@@ -138,7 +138,11 @@ def measure_flow(segments, limits, group, success):
     if not success:
         return dict(tcp_segments=count, retransmissions=retransmissions) if segments else {}
     if not marker or any(len(streams[d]) != limit for d, limit in zip((True, False), limits)):
-        raise ValueError("Incomplete capture or missing TLS confirmation boundary")
+        captured = tuple(len(streams[direction]) for direction in (True, False))
+        raise ValueError(
+            f"Incomplete handshake capture: {len(segments)} segments, "
+            f"TCP payload {captured}, BIO limits {limits}, confirmation boundary {marker}"
+        )
     payloads = [bytes(streams[d][i] for i in range(limit))
                 for d, limit in zip((True, False), limits)]
     code, client_share, server_share = SHARES[group]
