@@ -1,0 +1,18 @@
+name: Hybrid TLS integration
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  tls:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v5
+      - name: Build the OpenSSL experiment image
+        run: docker build -f infrastructure/Dockerfile -t pqlab .
+      - name: Verify negotiation and render figures
+        run: docker run --rm --network none pqlab make test
