@@ -33,3 +33,17 @@ network: .build/tls
 
 network-analyze:
 	$(RUN) -m pqlab.network_analyze "$(NETWORK_OUT)" $(NETWORK_ANALYZE_ARGS)
+
+PRIMITIVE_OUT ?= results/primitives
+PRIMITIVE_ARGS ?=
+
+.PHONY: primitives primitives-analyze
+.build/primitives: benchmarks/primitives.c
+	mkdir -p .build
+	$(CC) $(CPPFLAGS) $(CFLAGS) -O2 -Wall -Wextra -std=c11 $< $(LDFLAGS) $(OPENSSL_LIBS) -o $@
+
+primitives: .build/primitives
+	$(RUN) -m pqlab.primitives collect "$(PRIMITIVE_OUT)" $(PRIMITIVE_ARGS)
+
+primitives-analyze:
+	$(RUN) -m pqlab.primitives analyze "$(PRIMITIVE_OUT)"
