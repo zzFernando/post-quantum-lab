@@ -96,6 +96,13 @@ def hello(stream, expected_type, expected_code, expected_size):
     raise ValueError("Missing key-share extension")
 
 
+def capture_window(segments, start, end):
+    """Select one native attempt from a TCP tuple that may have been reused."""
+    if start <= 0 or end < start:
+        raise ValueError("Invalid native capture time window")
+    return [segment for segment in segments if start <= int(segment.time * 1_000_000_000) <= end]
+
+
 def measure_flow(segments, limits, group, success):
     """Count pre-netem sends through client Finished, excluding the application marker."""
     streams = {True: {}, False: {}}
