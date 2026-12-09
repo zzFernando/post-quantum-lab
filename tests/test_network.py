@@ -14,7 +14,7 @@ from pqlab.netns import Testbed, check_qdisc, ping_measurements, validate_ping
 from pqlab.network import collect, registration
 from pqlab.network_analyze import effects, session_rows
 from pqlab.network_design import Profile, matrix, profiles, validate_plan
-from pqlab.wire import CLIENT, SERVER, measure_flow, read_flows
+from pqlab.wire import CLIENT, SERVER, Segment, capture_window, measure_flow, read_flows
 
 
 def uint(value, size=2):
@@ -180,3 +180,15 @@ class NetworkTests(unittest.TestCase):
         after_retry = next(effects(rows, {"sessions": 6, "precision_ms": 1},
                                    complete=True, incomplete_attempts=1))
         self.assertEqual(after_retry["inference_status"], "incomplete attempt retained")
+
+    def test_capture_windows_disambiguate_reused_tcp_tuple(self):
+        from decimal import Decimal
+        syn = dpkt.tcp.TH_SYN
+        flows = [
+            Segment(Decimal("100.001"), True, 31, syn, b""),
+            Segment(Decimal("100.004"), False, 51, syn | dpkt.tcp.TH_ACK, b""),
+            Segment(Decimal("100.011"), True, 44, syn, b""),
+            Segment(Decimal("100.014"), False, 65, syn | dpkt.tcp.TH_ACK, b""),
+        ]
+        self.assertEqual(capture_window(flows, 100010000000, 100015000000), flows[2:])
+        self.assertEqual(capture_window(flows, 100000000000, 100005000000), flows[:2])

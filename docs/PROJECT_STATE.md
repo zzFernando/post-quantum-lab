@@ -1,18 +1,20 @@
 # Project state
 
-## Current checkpoint
+Read this file with EXECUTION_PLAN.md before resuming. The state below records observed work and open gates.
 
-- v0.1.0 is published at merge commit `5ef9822`. The audit dataset is tracked and preserved.
-- PR #2 is open at `ea46ab4`. Both checks passed. The measured checkout is separate from new work.
-- The separate v0.2 qualification covered all 16 profiles, 6,400 measured attempts and 640 warm-ups, with zero failures. Verified replay covered 256 captures.
-- The registered campaign is running under the user's desktop terminal. At recovery, three profiles in session 1 were complete and zero of 12 sessions were complete. The local results manifest is authoritative. An independent local watcher runs verified analysis once all 12 sessions complete and leaves interrupted collection for review.
-- Interactive sudo is required to restart the privileged campaign if the desktop run stops. Retain the failed attempt and use the audited retry procedure after inspecting the failure. No retry is currently required.
-- v0.3 has collected 96,000 native records on CI and preserves the evidence. Development is isolated on `feature/v0.3-microbenchmarks`, based on the audited v0.2 commit. New measurements and tests should run on GitHub Actions while the desktop campaign is active.
+| Milestone | Current state |
+| --- | --- |
+| v0.1 | Released at v0.1.0. Audit evidence is tracked and verified. |
+| v0.2 | PR #2 is open. Qualification at ea46ab4 passed 16 profiles and 6,400 measured connections. The first campaign attempt stopped at the seventh profile of session 1 on TCP four-tuple reuse. Zero sessions were accepted. The failed attempt remains in the original results directory. The amendment identifies captures using both the tuple and the native attempt's capture window. |
+| v0.3 | PR #3 adds the native key-establishment suite. A hosted CI run completed 96,000 native calls and the dataset is retained. Recheck current-head CI and release only after v0.2. |
+| v0.4 | PR #4 adds native signature benchmarks. Initial hosted signature CI passed. Preserve actual data and review results and current-head CI before release. |
+| v0.5 | PR #5 adds scoped TLS and offline inventory analysis. Review current-head CI and findings before release. |
+| v0.6 | Dashboard work is isolated on a dedicated branch. Show incomplete network evidence as unavailable for campaign inference. |
+| v1.0 | Review, results synthesis and publication gates remain open. No scientific-completion claim. |
 
-## Next actions
+## Immediate actions
 
-1. Implement and validate v0.3 native operation measurements and export.
-2. Check v0.2 progress without running concurrent benchmarks on the desktop. After completion, verify the evidence and document the result before merging or tagging.
-3. Continue independent signature, readiness, and dashboard tasks in dedicated branches while preserving release order.
-
-No v0.2 experimental conclusions or precision claims are available yet.
+1. Verify the v0.2 capture amendment on current-head CI. A regression reproduces the reused tuple case. Local v0.2 regression suite passed with 11 tests.
+2. Interactive sudo is required on the Linux desktop for replacement qualification. Follow the capture-identity amendment in audit-v0.2.md. Use the new qualification and campaign directories. Never retry or discard the old attempt silently.
+3. Preserve, verify and document the experiment datasets in later milestone PRs. Continue dashboard and report preparation without relying on unavailable campaign findings.
+4. Recheck the amended campaign against its registered design and replay all captures after collection. Inspect uncertainty and precision results before merging PR #2.
