@@ -26,3 +26,8 @@ Read this file with EXECUTION_PLAN.md before resuming. The state below records o
 - PR #6 builds a measurement-driven explorer and has a Chromium filter and mobile-layout test. Tags gate the Pages deployment.
 - The consolidated report and external drafts are prepared in the review branch. Their scope still awaits network campaign evidence. No drafts have been published externally.
 - The cross-architecture workflow runs native experiments and archive regeneration on x86-64 and ARM64. Inspect the resulting artifact and CI status before claiming cross-architecture validation.
+
+
+## Replication and release dependency
+
+Both jobs in the cross-architecture review run passed. Each hosted architecture ran 36 key-establishment and 54 signature batches, plus regression tests and archive regeneration. The public replication artifacts and their hashes are retained on this branch. The responsive dashboard browser check passed on PR #6. The pending desktop intervention is the fresh qualification at the amended v0.2 capture revision, followed by the registered study and review. No project milestone has been merged out of order.

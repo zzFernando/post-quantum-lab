@@ -36,8 +36,10 @@ def operation_data(version, title, methodology):
     metadata = json.loads(evidence.read_text())
     if not metadata["complete"]:
         raise ValueError(f"Refusing incomplete hosted dataset: {version}")
+    env = metadata["environment"]
+    machine = env["cpu_model"] or f"{env['architecture']} (CPU model unavailable)"
     dataset["context"] = (
-        f"Hosted CI · {metadata['environment']['cpu_model']} · {metadata['openssl']}. "
+        f"Hosted CI · {machine} · {metadata['openssl']}. "
         "Each value summarizes independent native process batches. No inferential bounds are shown."
     )
     dataset["links"] += [link("Raw samples", f"docs/data/{version}/raw.csv.gz"),
@@ -132,6 +134,14 @@ def gather():
                              family="classical" if algorithm == "X25519" else "hybrid"))
         unit = "ms" if key != "throughput" else "handshakes/s"
         views["tls"]["metrics"][key] = measured(f"{title} · descriptive group medians", unit, rows)
+    for arch in ("x86-64", "ARM64"):
+        for suite, title, methodology in (
+            ("primitives", "Native key establishment", "docs/microbenchmarks.md"),
+            ("signatures", "Native signatures", "docs/signatures.md"),
+        ):
+            views[f"{suite}-{arch}"] = operation_data(
+                f"replication/{arch}/{suite}", f"{title} · {arch} replication", methodology
+            )
     wire_csv = DATA / "v0.2" / "wire-smoke.csv"
     if wire_csv.is_file():
         with wire_csv.open(newline="") as stream:

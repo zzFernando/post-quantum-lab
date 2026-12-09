@@ -1,0 +1,784 @@
+{
+  "started_at_utc": "2026-12-09T21:09:05.100175+00:00",
+  "environment": {
+    "os": "Linux-7.0.0-1020-azure-aarch64-with-glibc2.43",
+    "architecture": "aarch64",
+    "cpu_model": null,
+    "logical_cpus": 4,
+    "cpu_affinity": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "python": "3.14.4"
+  },
+  "openssl": "OpenSSL 3.5.5 27 Jan 2026",
+  "native_sha256": "c171c2335174a0cdc54704459c53f1db1bfeec79f5fe177a88ff49c2c97fcbd9",
+  "config": {
+    "runs": 6,
+    "samples": 10,
+    "warmup": 2,
+    "seed": 203
+  },
+  "batches": [
+    {
+      "run": 1,
+      "order": 1,
+      "algorithm": "ECDSA-P256",
+      "status": "complete",
+      "peak_rss_kib": 24620,
+      "sizes": {
+        "public_spki_der_bytes": 91,
+        "private_pkcs8_der_bytes": 138,
+        "encoded_public_bytes": 0,
+        "ciphertext_bytes": 0,
+        "shared_secret_bytes": 0
+      }
+    },
+    {
+      "run": 1,
+      "order": 2,
+      "algorithm": "ML-DSA-65",
+      "status": "complete",
+      "peak_rss_kib": 24748,
+      "sizes": {
+        "public_spki_der_bytes": 1974,
+        "private_pkcs8_der_bytes": 4098,
+        "encoded_public_bytes": 0,
+        "ciphertext_bytes": 0,
+        "shared_secret_bytes": 0
+      }
+    },
+    {
+      "run": 1,
+      "order": 3,
+      "algorithm": "SLH-DSA-SHA2-128s",
+      "status": "complete",
+      "peak_rss_kib": 24748,
+      "sizes": {
+        "public_spki_der_bytes": 50,
+        "private_pkcs8_der_bytes": 84,
+        "encoded_public_bytes": 0,
+        "ciphertext_bytes": 0,
+        "shared_secret_bytes": 0
+      }
+    },
+    {
+      "run": 1,
+      "order": 4,
+      "algorithm": "SLH-DSA-SHAKE-128f",
+      "status": "complete",
+      "peak_rss_kib": 24748,
+      "sizes": {
+        "public_spki_der_bytes": 50,
+        "private_pkcs8_der_bytes": 84,
+        "encoded_public_bytes": 0,
+        "ciphertext_bytes": 0,
+        "shared_secret_bytes": 0
+      }
+    },
+    {
+      "run": 1,
+      "order": 5,
+      "algorithm": "ML-DSA-44",
+      "status": "complete",
+      "peak_rss_kib": 24748,
+      "sizes": {
+        "public_spki_der_bytes": 1334,
+        "private_pkcs8_der_bytes": 2626,
+        "encoded_public_bytes": 0,
+        "ciphertext_bytes": 0,
+        "shared_secret_bytes": 0
+      }
+    },
+    {
+      "run": 1,
+      "order": 6,
+      "algorithm": "ED25519",
+      "status": "complete",
+      "peak_rss_kib": 24748,
+      "sizes": {
+        "public_spki_der_bytes": 44,
+        "private_pkcs8_der_bytes": 48,
+        "encoded_public_bytes": 0,
+        "ciphertext_bytes": 0,
+        "shared_secret_bytes": 0
+      }
+    },
+    {
+      "run": 1,
+      "order": 7,
+      "algorithm": "ML-DSA-87",
+      "status": "complete",
+      "peak_rss_kib": 24748,
+      "sizes": {
+        "public_spki_der_bytes": 2614,
+        "private_pkcs8_der_bytes": 4962,
+        "encoded_public_bytes": 0,
+        "ciphertext_bytes": 0,
+        "shared_secret_bytes": 0
+      }
+    },
+    {
+      "run": 1,
+      "order": 8,
+      "algorithm": "RSA-2048",
+      "status": "complete",
+      "peak_rss_kib": 24748,
+      "sizes": {
+        "public_spki_der_bytes": 294,
+        "private_pkcs8_der_bytes": 1216,
+        "encoded_public_bytes": 0,
+        "ciphertext_bytes": 0,
+        "shared_secret_bytes": 0
+      }
+    },
+    {
+      "run": 1,
+      "order": 9,
+      "algorithm": "RSA-3072",
+      "status": "complete",
+      "peak_rss_kib": 24748,
+      "sizes": {
+        "public_spki_der_bytes": 422,
+        "private_pkcs8_der_bytes": 1793,
+        "encoded_public_bytes": 0,
+        "ciphertext_bytes": 0,
+        "shared_secret_bytes": 0
+      }
+    },
+    {
+      "run": 2,
+      "order": 1,
+      "algorithm": "ML-DSA-65",
+      "status": "complete",
+      "peak_rss_kib": 24748,
+      "sizes": {
+        "public_spki_der_bytes": 1974,
+        "private_pkcs8_der_bytes": 4098,
+        "encoded_public_bytes": 0,
+        "ciphertext_bytes": 0,
+        "shared_secret_bytes": 0
+      }
+    },
+    {
+      "run": 2,
+      "order": 2,
+      "algorithm": "SLH-DSA-SHAKE-128f",
+      "status": "complete",
+      "peak_rss_kib": 24748,
+      "sizes": {
+        "public_spki_der_bytes": 50,
+        "private_pkcs8_der_bytes": 84,
+        "encoded_public_bytes": 0,
+        "ciphertext_bytes": 0,
+        "shared_secret_bytes": 0
+      }
+    },
+    {
+      "run": 2,
+      "order": 3,
+      "algorithm": "ML-DSA-44",
+      "status": "complete",
+      "peak_rss_kib": 24748,
+      "sizes": {
+        "public_spki_der_bytes": 1334,
+        "private_pkcs8_der_bytes": 2626,
+        "encoded_public_bytes": 0,
+        "ciphertext_bytes": 0,
+        "shared_secret_bytes": 0
+      }
+    },
+    {
+      "run": 2,
+      "order": 4,
+      "algorithm": "SLH-DSA-SHA2-128s",
+      "status": "complete",
+      "peak_rss_kib": 24748,
+      "sizes": {
+        "public_spki_der_bytes": 50,
+        "private_pkcs8_der_bytes": 84,
+        "encoded_public_bytes": 0,
+        "ciphertext_bytes": 0,
+        "shared_secret_bytes": 0
+      }
+    },
+    {
+      "run": 2,
+      "order": 5,
+      "algorithm": "ECDSA-P256",
+      "status": "complete",
+      "peak_rss_kib": 24748,
+      "sizes": {
+        "public_spki_der_bytes": 91,
+        "private_pkcs8_der_bytes": 138,
+        "encoded_public_bytes": 0,
+        "ciphertext_bytes": 0,
+        "shared_secret_bytes": 0
+      }
+    },
+    {
+      "run": 2,
+      "order": 6,
+      "algorithm": "RSA-3072",
+      "status": "complete",
+      "peak_rss_kib": 24748,
+      "sizes": {
+        "public_spki_der_bytes": 422,
+        "private_pkcs8_der_bytes": 1793,
+        "encoded_public_bytes": 0,
+        "ciphertext_bytes": 0,
+        "shared_secret_bytes": 0
+      }
+    },
+    {
+      "run": 2,
+      "order": 7,
+      "algorithm": "ML-DSA-87",
+      "status": "complete",
+      "peak_rss_kib": 24748,
+      "sizes": {
+        "public_spki_der_bytes": 2614,
+        "private_pkcs8_der_bytes": 4962,
+        "encoded_public_bytes": 0,
+        "ciphertext_bytes": 0,
+        "shared_secret_bytes": 0
+      }
+    },
+    {
+      "run": 2,
+      "order": 8,
+      "algorithm": "RSA-2048",
+      "status": "complete",
+      "peak_rss_kib": 24748,
+      "sizes": {
+        "public_spki_der_bytes": 294,
+        "private_pkcs8_der_bytes": 1217,
+        "encoded_public_bytes": 0,
+        "ciphertext_bytes": 0,
+        "shared_secret_bytes": 0
+      }
+    },
+    {
+      "run": 2,
+      "order": 9,
+      "algorithm": "ED25519",
+      "status": "complete",
+      "peak_rss_kib": 24748,
+      "sizes": {
+        "public_spki_der_bytes": 44,
+        "private_pkcs8_der_bytes": 48,
+        "encoded_public_bytes": 0,
+        "ciphertext_bytes": 0,
+        "shared_secret_bytes": 0
+      }
+    },
+    {
+      "run": 3,
+      "order": 1,
+      "algorithm": "RSA-2048",
+      "status": "complete",
+      "peak_rss_kib": 24748,
+      "sizes": {
+        "public_spki_der_bytes": 294,
+        "private_pkcs8_der_bytes": 1216,
+        "encoded_public_bytes": 0,
+        "ciphertext_bytes": 0,
+        "shared_secret_bytes": 0
+      }
+    },
+    {
+      "run": 3,
+      "order": 2,
+      "algorithm": "SLH-DSA-SHA2-128s",
+      "status": "complete",
+      "peak_rss_kib": 24748,
+      "sizes": {
+        "public_spki_der_bytes": 50,
+        "private_pkcs8_der_bytes": 84,
+        "encoded_public_bytes": 0,
+        "ciphertext_bytes": 0,
+        "shared_secret_bytes": 0
+      }
+    },
+    {
+      "run": 3,
+      "order": 3,
+      "algorithm": "ED25519",
+      "status": "complete",
+      "peak_rss_kib": 24748,
+      "sizes": {
+        "public_spki_der_bytes": 44,
+        "private_pkcs8_der_bytes": 48,
+        "encoded_public_bytes": 0,
+        "ciphertext_bytes": 0,
+        "shared_secret_bytes": 0
+      }
+    },
+    {
+      "run": 3,
+      "order": 4,
+      "algorithm": "ML-DSA-87",
+      "status": "complete",
+      "peak_rss_kib": 24748,
+      "sizes": {
+        "public_spki_der_bytes": 2614,
+        "private_pkcs8_der_bytes": 4962,
+        "encoded_public_bytes": 0,
+        "ciphertext_bytes": 0,
+        "shared_secret_bytes": 0
+      }
+    },
+    {
+      "run": 3,
+      "order": 5,
+      "algorithm": "ECDSA-P256",
+      "status": "complete",
+      "peak_rss_kib": 24748,
+      "sizes": {
+        "public_spki_der_bytes": 91,
+        "private_pkcs8_der_bytes": 138,
+        "encoded_public_bytes": 0,
+        "ciphertext_bytes": 0,
+        "shared_secret_bytes": 0
+      }
+    },
+    {
+      "run": 3,
+      "order": 6,
+      "algorithm": "ML-DSA-65",
+      "status": "complete",
+      "peak_rss_kib": 24748,
+      "sizes": {
+        "public_spki_der_bytes": 1974,
+        "private_pkcs8_der_bytes": 4098,
+        "encoded_public_bytes": 0,
+        "ciphertext_bytes": 0,
+        "shared_secret_bytes": 0
+      }
+    },
+    {
+      "run": 3,
+      "order": 7,
+      "algorithm": "ML-DSA-44",
+      "status": "complete",
+      "peak_rss_kib": 24748,
+      "sizes": {
+        "public_spki_der_bytes": 1334,
+        "private_pkcs8_der_bytes": 2626,
+        "encoded_public_bytes": 0,
+        "ciphertext_bytes": 0,
+        "shared_secret_bytes": 0
+      }
+    },
+    {
+      "run": 3,
+      "order": 8,
+      "algorithm": "SLH-DSA-SHAKE-128f",
+      "status": "complete",
+      "peak_rss_kib": 24748,
+      "sizes": {
+        "public_spki_der_bytes": 50,
+        "private_pkcs8_der_bytes": 84,
+        "encoded_public_bytes": 0,
+        "ciphertext_bytes": 0,
+        "shared_secret_bytes": 0
+      }
+    },
+    {
+      "run": 3,
+      "order": 9,
+      "algorithm": "RSA-3072",
+      "status": "complete",
+      "peak_rss_kib": 24748,
+      "sizes": {
+        "public_spki_der_bytes": 422,
+        "private_pkcs8_der_bytes": 1793,
+        "encoded_public_bytes": 0,
+        "ciphertext_bytes": 0,
+        "shared_secret_bytes": 0
+      }
+    },
+    {
+      "run": 4,
+      "order": 1,
+      "algorithm": "ML-DSA-87",
+      "status": "complete",
+      "peak_rss_kib": 24748,
+      "sizes": {
+        "public_spki_der_bytes": 2614,
+        "private_pkcs8_der_bytes": 4962,
+        "encoded_public_bytes": 0,
+        "ciphertext_bytes": 0,
+        "shared_secret_bytes": 0
+      }
+    },
+    {
+      "run": 4,
+      "order": 2,
+      "algorithm": "RSA-3072",
+      "status": "complete",
+      "peak_rss_kib": 24748,
+      "sizes": {
+        "public_spki_der_bytes": 422,
+        "private_pkcs8_der_bytes": 1794,
+        "encoded_public_bytes": 0,
+        "ciphertext_bytes": 0,
+        "shared_secret_bytes": 0
+      }
+    },
+    {
+      "run": 4,
+      "order": 3,
+      "algorithm": "ML-DSA-44",
+      "status": "complete",
+      "peak_rss_kib": 24748,
+      "sizes": {
+        "public_spki_der_bytes": 1334,
+        "private_pkcs8_der_bytes": 2626,
+        "encoded_public_bytes": 0,
+        "ciphertext_bytes": 0,
+        "shared_secret_bytes": 0
+      }
+    },
+    {
+      "run": 4,
+      "order": 4,
+      "algorithm": "ECDSA-P256",
+      "status": "complete",
+      "peak_rss_kib": 24748,
+      "sizes": {
+        "public_spki_der_bytes": 91,
+        "private_pkcs8_der_bytes": 138,
+        "encoded_public_bytes": 0,
+        "ciphertext_bytes": 0,
+        "shared_secret_bytes": 0
+      }
+    },
+    {
+      "run": 4,
+      "order": 5,
+      "algorithm": "RSA-2048",
+      "status": "complete",
+      "peak_rss_kib": 24748,
+      "sizes": {
+        "public_spki_der_bytes": 294,
+        "private_pkcs8_der_bytes": 1217,
+        "encoded_public_bytes": 0,
+        "ciphertext_bytes": 0,
+        "shared_secret_bytes": 0
+      }
+    },
+    {
+      "run": 4,
+      "order": 6,
+      "algorithm": "ML-DSA-65",
+      "status": "complete",
+      "peak_rss_kib": 24748,
+      "sizes": {
+        "public_spki_der_bytes": 1974,
+        "private_pkcs8_der_bytes": 4098,
+        "encoded_public_bytes": 0,
+        "ciphertext_bytes": 0,
+        "shared_secret_bytes": 0
+      }
+    },
+    {
+      "run": 4,
+      "order": 7,
+      "algorithm": "SLH-DSA-SHAKE-128f",
+      "status": "complete",
+      "peak_rss_kib": 24748,
+      "sizes": {
+        "public_spki_der_bytes": 50,
+        "private_pkcs8_der_bytes": 84,
+        "encoded_public_bytes": 0,
+        "ciphertext_bytes": 0,
+        "shared_secret_bytes": 0
+      }
+    },
+    {
+      "run": 4,
+      "order": 8,
+      "algorithm": "ED25519",
+      "status": "complete",
+      "peak_rss_kib": 24748,
+      "sizes": {
+        "public_spki_der_bytes": 44,
+        "private_pkcs8_der_bytes": 48,
+        "encoded_public_bytes": 0,
+        "ciphertext_bytes": 0,
+        "shared_secret_bytes": 0
+      }
+    },
+    {
+      "run": 4,
+      "order": 9,
+      "algorithm": "SLH-DSA-SHA2-128s",
+      "status": "complete",
+      "peak_rss_kib": 24748,
+      "sizes": {
+        "public_spki_der_bytes": 50,
+        "private_pkcs8_der_bytes": 84,
+        "encoded_public_bytes": 0,
+        "ciphertext_bytes": 0,
+        "shared_secret_bytes": 0
+      }
+    },
+    {
+      "run": 5,
+      "order": 1,
+      "algorithm": "ECDSA-P256",
+      "status": "complete",
+      "peak_rss_kib": 24748,
+      "sizes": {
+        "public_spki_der_bytes": 91,
+        "private_pkcs8_der_bytes": 138,
+        "encoded_public_bytes": 0,
+        "ciphertext_bytes": 0,
+        "shared_secret_bytes": 0
+      }
+    },
+    {
+      "run": 5,
+      "order": 2,
+      "algorithm": "ED25519",
+      "status": "complete",
+      "peak_rss_kib": 24748,
+      "sizes": {
+        "public_spki_der_bytes": 44,
+        "private_pkcs8_der_bytes": 48,
+        "encoded_public_bytes": 0,
+        "ciphertext_bytes": 0,
+        "shared_secret_bytes": 0
+      }
+    },
+    {
+      "run": 5,
+      "order": 3,
+      "algorithm": "ML-DSA-65",
+      "status": "complete",
+      "peak_rss_kib": 24748,
+      "sizes": {
+        "public_spki_der_bytes": 1974,
+        "private_pkcs8_der_bytes": 4098,
+        "encoded_public_bytes": 0,
+        "ciphertext_bytes": 0,
+        "shared_secret_bytes": 0
+      }
+    },
+    {
+      "run": 5,
+      "order": 4,
+      "algorithm": "ML-DSA-87",
+      "status": "complete",
+      "peak_rss_kib": 24748,
+      "sizes": {
+        "public_spki_der_bytes": 2614,
+        "private_pkcs8_der_bytes": 4962,
+        "encoded_public_bytes": 0,
+        "ciphertext_bytes": 0,
+        "shared_secret_bytes": 0
+      }
+    },
+    {
+      "run": 5,
+      "order": 5,
+      "algorithm": "RSA-2048",
+      "status": "complete",
+      "peak_rss_kib": 24748,
+      "sizes": {
+        "public_spki_der_bytes": 294,
+        "private_pkcs8_der_bytes": 1218,
+        "encoded_public_bytes": 0,
+        "ciphertext_bytes": 0,
+        "shared_secret_bytes": 0
+      }
+    },
+    {
+      "run": 5,
+      "order": 6,
+      "algorithm": "RSA-3072",
+      "status": "complete",
+      "peak_rss_kib": 24748,
+      "sizes": {
+        "public_spki_der_bytes": 422,
+        "private_pkcs8_der_bytes": 1793,
+        "encoded_public_bytes": 0,
+        "ciphertext_bytes": 0,
+        "shared_secret_bytes": 0
+      }
+    },
+    {
+      "run": 5,
+      "order": 7,
+      "algorithm": "SLH-DSA-SHAKE-128f",
+      "status": "complete",
+      "peak_rss_kib": 24748,
+      "sizes": {
+        "public_spki_der_bytes": 50,
+        "private_pkcs8_der_bytes": 84,
+        "encoded_public_bytes": 0,
+        "ciphertext_bytes": 0,
+        "shared_secret_bytes": 0
+      }
+    },
+    {
+      "run": 5,
+      "order": 8,
+      "algorithm": "ML-DSA-44",
+      "status": "complete",
+      "peak_rss_kib": 24748,
+      "sizes": {
+        "public_spki_der_bytes": 1334,
+        "private_pkcs8_der_bytes": 2626,
+        "encoded_public_bytes": 0,
+        "ciphertext_bytes": 0,
+        "shared_secret_bytes": 0
+      }
+    },
+    {
+      "run": 5,
+      "order": 9,
+      "algorithm": "SLH-DSA-SHA2-128s",
+      "status": "complete",
+      "peak_rss_kib": 24748,
+      "sizes": {
+        "public_spki_der_bytes": 50,
+        "private_pkcs8_der_bytes": 84,
+        "encoded_public_bytes": 0,
+        "ciphertext_bytes": 0,
+        "shared_secret_bytes": 0
+      }
+    },
+    {
+      "run": 6,
+      "order": 1,
+      "algorithm": "ML-DSA-87",
+      "status": "complete",
+      "peak_rss_kib": 24748,
+      "sizes": {
+        "public_spki_der_bytes": 2614,
+        "private_pkcs8_der_bytes": 4962,
+        "encoded_public_bytes": 0,
+        "ciphertext_bytes": 0,
+        "shared_secret_bytes": 0
+      }
+    },
+    {
+      "run": 6,
+      "order": 2,
+      "algorithm": "RSA-3072",
+      "status": "complete",
+      "peak_rss_kib": 24748,
+      "sizes": {
+        "public_spki_der_bytes": 422,
+        "private_pkcs8_der_bytes": 1792,
+        "encoded_public_bytes": 0,
+        "ciphertext_bytes": 0,
+        "shared_secret_bytes": 0
+      }
+    },
+    {
+      "run": 6,
+      "order": 3,
+      "algorithm": "ML-DSA-44",
+      "status": "complete",
+      "peak_rss_kib": 24748,
+      "sizes": {
+        "public_spki_der_bytes": 1334,
+        "private_pkcs8_der_bytes": 2626,
+        "encoded_public_bytes": 0,
+        "ciphertext_bytes": 0,
+        "shared_secret_bytes": 0
+      }
+    },
+    {
+      "run": 6,
+      "order": 4,
+      "algorithm": "ECDSA-P256",
+      "status": "complete",
+      "peak_rss_kib": 24748,
+      "sizes": {
+        "public_spki_der_bytes": 91,
+        "private_pkcs8_der_bytes": 138,
+        "encoded_public_bytes": 0,
+        "ciphertext_bytes": 0,
+        "shared_secret_bytes": 0
+      }
+    },
+    {
+      "run": 6,
+      "order": 5,
+      "algorithm": "ED25519",
+      "status": "complete",
+      "peak_rss_kib": 24748,
+      "sizes": {
+        "public_spki_der_bytes": 44,
+        "private_pkcs8_der_bytes": 48,
+        "encoded_public_bytes": 0,
+        "ciphertext_bytes": 0,
+        "shared_secret_bytes": 0
+      }
+    },
+    {
+      "run": 6,
+      "order": 6,
+      "algorithm": "SLH-DSA-SHAKE-128f",
+      "status": "complete",
+      "peak_rss_kib": 24748,
+      "sizes": {
+        "public_spki_der_bytes": 50,
+        "private_pkcs8_der_bytes": 84,
+        "encoded_public_bytes": 0,
+        "ciphertext_bytes": 0,
+        "shared_secret_bytes": 0
+      }
+    },
+    {
+      "run": 6,
+      "order": 7,
+      "algorithm": "RSA-2048",
+      "status": "complete",
+      "peak_rss_kib": 24748,
+      "sizes": {
+        "public_spki_der_bytes": 294,
+        "private_pkcs8_der_bytes": 1218,
+        "encoded_public_bytes": 0,
+        "ciphertext_bytes": 0,
+        "shared_secret_bytes": 0
+      }
+    },
+    {
+      "run": 6,
+      "order": 8,
+      "algorithm": "ML-DSA-65",
+      "status": "complete",
+      "peak_rss_kib": 24748,
+      "sizes": {
+        "public_spki_der_bytes": 1974,
+        "private_pkcs8_der_bytes": 4098,
+        "encoded_public_bytes": 0,
+        "ciphertext_bytes": 0,
+        "shared_secret_bytes": 0
+      }
+    },
+    {
+      "run": 6,
+      "order": 9,
+      "algorithm": "SLH-DSA-SHA2-128s",
+      "status": "complete",
+      "peak_rss_kib": 24748,
+      "sizes": {
+        "public_spki_der_bytes": 50,
+        "private_pkcs8_der_bytes": 84,
+        "encoded_public_bytes": 0,
+        "ciphertext_bytes": 0,
+        "shared_secret_bytes": 0
+      }
+    }
+  ],
+  "complete": true,
+  "suite": "signatures"
+}

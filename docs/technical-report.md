@@ -28,3 +28,7 @@ Sources and regeneration commands are available in the [v0.1 audit](audit-v0.1.m
 5. Stage rollout and preserve rollback with explicit monitoring thresholds and documented ownership. Re-evaluate assumptions after dependency or platform policy changes.
 
 See the [readiness toolkit](readiness.md), [architecture](architecture.md), and [review gates](scientific-review.md).
+
+## Hosted cross-architecture replication
+
+Both architectures passed native regressions and reproduced the archived summary fields in [the same review workflow](https://github.com/zzFernando/post-quantum-lab/actions/runs/48405600775). The X25519 derivation medians of batch medians were 27.559 µs on its x86-64 runner and 39.373 µs on its ARM64 runner. Hybrid encapsulation was 81.671 and 99.358 µs respectively. ML-DSA-65 signing was 624.341 and 910.871 µs respectively. These are separate hosted experiments. The CPU model was unavailable on ARM64, and host differences preclude attributing these differences to architecture. See the [replication evidence](data/replication/README.md).

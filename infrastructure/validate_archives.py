@@ -25,7 +25,7 @@ def same_value(a, b):
 
 def regenerate(version, root, analyzer):
     archive = Path("docs/data") / version
-    target = root / f"{version}-archive"
+    target = root / f"{version.replace('/', '-')}-archive"
     target.mkdir()
     with gzip.open(archive / "raw.csv.gz", "rb") as raw, (target / "raw.csv").open("wb") as out:
         shutil.copyfileobj(raw, out)
@@ -48,6 +48,9 @@ def main():
     regenerate("v0.1", root, analyze.analyze)
     regenerate("v0.3", root, primitives.analyze)
     regenerate("v0.4", root, primitives.analyze)
+    for arch in ("x86-64", "ARM64"):
+        for suite in ("primitives", "signatures"):
+            regenerate(f"replication/{arch}/{suite}", root, primitives.analyze)
 
 
 if __name__ == "__main__":
