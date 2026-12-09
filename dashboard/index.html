@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Experiment explorer · Post-Quantum Cryptography Lab</title>
+<link rel="stylesheet" href="style.css">
+<script src="explorer.js" type="module"></script>
+</head>
+<body>
+<header class="masthead"><div class="wrap header-inner"><a href="./">PQC Lab</a><a id="repository" href="https://github.com/zzFernando/post-quantum-lab">Repository ↗</a></div></header>
+<main class="wrap">
+<section class="intro" aria-labelledby="title">
+<p class="label">Post-Quantum Cryptography Lab</p>
+<h1 id="title">Experiment explorer</h1>
+<p>What is the practical cost of adopting post-quantum cryptography in modern cloud-native infrastructure?</p>
+</section>
+<section class="panel" aria-labelledby="measure-title">
+<div class="controls">
+<label>Experiment <select id="experiment" disabled></select></label>
+<label>Metric <select id="metric" disabled></select></label>
+<label><span id="filter-label">Algorithm</span> <select id="algorithm" disabled></select></label>
+</div>
+<div class="result">
+<h2 id="measure-title">Measurements</h2>
+<p id="context" role="status">Loading experiment data…</p>
+<div id="chart" class="chart" aria-hidden="true"></div>
+<div class="table-frame">
+<table id="measurements" hidden><caption id="caption">Measured values</caption>
+<thead><tr><th scope="col">Algorithm or comparison</th><th scope="col">Estimate</th><th scope="col">95% bounds</th><th scope="col">Units of analysis</th></tr></thead>
+<tbody id="rows"></tbody></table>
+</div>
+<nav id="references" class="references" aria-label="Dataset and methodology"></nav>
+</div>
+</section>
+<noscript><p>JavaScript is required for filters. The raw datasets and audited methodology are available in the repository.</p></noscript>
+</main>
+</body>
+</html>
