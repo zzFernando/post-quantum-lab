@@ -74,6 +74,8 @@ def probe(host, port, group, cafile, *, name_override=None):
         return report
     protocol = re.search(r"\b(?:Protocol\s*:\s*|New,\s*)(TLSv[\d.]+)", output)
     negotiated = re.search(r"^Negotiated TLS1\.3 group:\s*(\S+)", output, re.M)
+    if negotiated is None and protocol and protocol[1] == "TLSv1.3":
+        negotiated = re.search(r"^(?:Peer|Server) Temp Key:\s*(X25519)(?:,|\s|$)", output, re.M | re.I)
     handshake_signature = re.search(r"^Peer signature type:\s*(.+)", output, re.M)
     report.update(
         status="verified" if protocol and "Verify return code: 0 (ok)" in output else "unverified",
