@@ -54,7 +54,7 @@ def environment():
     }
 
 
-def run_experiment(config, out, binary):
+def run_experiment(config, out, binary, transport=None):
     binary = binary.resolve()
     native_version = run_command(binary, "--version")
     cli_version = run_command("openssl", "version", "-b", "-p")
@@ -71,7 +71,7 @@ def run_experiment(config, out, binary):
         "native_source_sha256": hashlib.sha256(source.read_bytes()).hexdigest(),
         "system_packages": packages.read_text().splitlines() if packages.is_file() else None,
         "benchmark_sha256": hashlib.sha256(binary.read_bytes()).hexdigest(),
-        "transport": "IPv4 loopback",
+        "transport": "IPv4 loopback" if transport is None else "IPv4 routed veth",
         "protocol": "TLSv1.3",
         "cipher_suite": CIPHER,
         "authentication": "ECDSA P-256, SHA-256, trusted self-signed localhost certificate",
@@ -95,9 +95,9 @@ def run_experiment(config, out, binary):
             writer.writerow(FIELDS)
             for run, groups in enumerate(paired_orders(config["runs"], config["seed"]), 1):
                 for order, group in enumerate(groups, 1):
-                    output = run_command(
-                        binary, group, cert, key, str(config["warmup"]), str(config["samples"])
-                    )
+                    command = (binary, group, cert, key, str(config["warmup"]), str(config["samples"]))
+                    output = (run_command(*command) if transport is None
+                              else transport(command, run, order))
                     header, *samples = csv.reader(output.splitlines())
                     elapsed, warmup_failed = float(header[0]), int(header[1])
                     if len(samples) != config["samples"] or elapsed <= 0:

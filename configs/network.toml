@@ -1,0 +1,9 @@
+# Fixed design. Register this file and the intended host before measuring.
+sessions = 12
+min_gap_seconds = 900
+rounds = 4
+samples = 50
+warmup = 5
+seed = 10024
+precision_ms = 1.0
+loss_probes = 4000
