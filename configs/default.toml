@@ -1,0 +1,4 @@
+samples = 1000
+warmup = 100
+runs = 12
+seed = 203

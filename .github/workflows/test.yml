@@ -1,0 +1,36 @@
+name: Hybrid TLS integration
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  tls:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+      - name: Build the OpenSSL experiment image
+        run: docker build -f infrastructure/Dockerfile -t pqlab .
+      - name: Run integration tests offline
+        run: docker run --rm --network none pqlab make test
+      - name: Run and analyze a benchmark as a non-root user
+        run: |
+          mkdir -p results
+          docker run --rm --network none --user "$(id -u):$(id -g)" \
+            -e UV_NO_SYNC=1 -e UV_CACHE_DIR=/tmp/uv-cache \
+            -v "$PWD/results:/lab/results" pqlab \
+            sh -ec 'make benchmark OUT=results/ci BENCH_ARGS="--samples 25 --warmup 5 --runs 6" &&
+              make analyze OUT=results/ci &&
+              test -s results/ci/paired_effects.csv'
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: tls-container-smoke
+          path: results/ci/
+          if-no-files-found: error

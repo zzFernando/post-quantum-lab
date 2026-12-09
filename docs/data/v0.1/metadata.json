@@ -1,0 +1,528 @@
+{
+  "schema_version": 1,
+  "started_at_utc": "2026-12-09T16:00:09.117697+00:00",
+  "config": {
+    "samples": 500,
+    "warmup": 100,
+    "runs": 24,
+    "seed": 203
+  },
+  "ordering": "randomized blocks of two paired rounds",
+  "environment": {
+    "os": "Linux-7.0.0-44-generic-x86_64-with-glibc2.43",
+    "architecture": "x86_64",
+    "cpu_model": "AMD Ryzen 7 2700 Eight-Core Processor",
+    "logical_cpus": 16,
+    "cpu_affinity": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "python": "3.12.16"
+  },
+  "openssl_native": "OpenSSL 3.5.5 27 Jan 2026",
+  "openssl_cli": "built on: Wed Nov 25 06:06:07 2026 UTC\nplatform: debian-amd64",
+  "native_source_sha256": "5c385c32008ef882b93da4449a0f1ae126a25ee037f019cce6700b077cca67c7",
+  "system_packages": null,
+  "benchmark_sha256": "aa1cd37f5ba8ce33e82840c6ce4285cae025bb4a598f54fe009534cda4a1e030",
+  "transport": "IPv4 loopback",
+  "protocol": "TLSv1.3",
+  "cipher_suite": "TLS_AES_128_GCM_SHA256",
+  "authentication": "ECDSA P-256, SHA-256, trusted self-signed localhost certificate",
+  "batches": [
+    {
+      "run": 1,
+      "order": 1,
+      "group": "X25519MLKEM768",
+      "elapsed_ms": 503.329448998,
+      "warmup_failed": 0,
+      "successful": 500,
+      "failed": 0,
+      "handshakes_per_second": 993.385149617953
+    },
+    {
+      "run": 1,
+      "order": 2,
+      "group": "X25519",
+      "elapsed_ms": 363.803631008,
+      "warmup_failed": 0,
+      "successful": 500,
+      "failed": 0,
+      "handshakes_per_second": 1374.3678110486067
+    },
+    {
+      "run": 2,
+      "order": 1,
+      "group": "X25519",
+      "elapsed_ms": 375.370829999,
+      "warmup_failed": 0,
+      "successful": 500,
+      "failed": 0,
+      "handshakes_per_second": 1332.0161292270152
+    },
+    {
+      "run": 2,
+      "order": 2,
+      "group": "X25519MLKEM768",
+      "elapsed_ms": 469.76149404,
+      "warmup_failed": 0,
+      "successful": 500,
+      "failed": 0,
+      "handshakes_per_second": 1064.369911846
+    },
+    {
+      "run": 3,
+      "order": 1,
+      "group": "X25519MLKEM768",
+      "elapsed_ms": 468.349196017,
+      "warmup_failed": 0,
+      "successful": 500,
+      "failed": 0,
+      "handshakes_per_second": 1067.5794989127112
+    },
+    {
+      "run": 3,
+      "order": 2,
+      "group": "X25519",
+      "elapsed_ms": 348.239091992,
+      "warmup_failed": 0,
+      "successful": 500,
+      "failed": 0,
+      "handshakes_per_second": 1435.7951519454523
+    },
+    {
+      "run": 4,
+      "order": 1,
+      "group": "X25519",
+      "elapsed_ms": 340.521043003,
+      "warmup_failed": 0,
+      "successful": 500,
+      "failed": 0,
+      "handshakes_per_second": 1468.3380374692292
+    },
+    {
+      "run": 4,
+      "order": 2,
+      "group": "X25519MLKEM768",
+      "elapsed_ms": 454.365683019,
+      "warmup_failed": 0,
+      "successful": 500,
+      "failed": 0,
+      "handshakes_per_second": 1100.4352192220724
+    },
+    {
+      "run": 5,
+      "order": 1,
+      "group": "X25519",
+      "elapsed_ms": 445.988698959,
+      "warmup_failed": 0,
+      "successful": 500,
+      "failed": 0,
+      "handshakes_per_second": 1121.1046404697472
+    },
+    {
+      "run": 5,
+      "order": 2,
+      "group": "X25519MLKEM768",
+      "elapsed_ms": 554.029604971,
+      "warmup_failed": 0,
+      "successful": 500,
+      "failed": 0,
+      "handshakes_per_second": 902.478848627903
+    },
+    {
+      "run": 6,
+      "order": 1,
+      "group": "X25519MLKEM768",
+      "elapsed_ms": 444.191314995,
+      "warmup_failed": 0,
+      "successful": 500,
+      "failed": 0,
+      "handshakes_per_second": 1125.6410990512684
+    },
+    {
+      "run": 6,
+      "order": 2,
+      "group": "X25519",
+      "elapsed_ms": 375.075682998,
+      "warmup_failed": 0,
+      "successful": 500,
+      "failed": 0,
+      "handshakes_per_second": 1333.064292527506
+    },
+    {
+      "run": 7,
+      "order": 1,
+      "group": "X25519MLKEM768",
+      "elapsed_ms": 470.789304018,
+      "warmup_failed": 0,
+      "successful": 500,
+      "failed": 0,
+      "handshakes_per_second": 1062.0462184095907
+    },
+    {
+      "run": 7,
+      "order": 2,
+      "group": "X25519",
+      "elapsed_ms": 361.624436021,
+      "warmup_failed": 0,
+      "successful": 500,
+      "failed": 0,
+      "handshakes_per_second": 1382.6499268179
+    },
+    {
+      "run": 8,
+      "order": 1,
+      "group": "X25519",
+      "elapsed_ms": 344.953055024,
+      "warmup_failed": 0,
+      "successful": 500,
+      "failed": 0,
+      "handshakes_per_second": 1449.4725955252452
+    },
+    {
+      "run": 8,
+      "order": 2,
+      "group": "X25519MLKEM768",
+      "elapsed_ms": 490.193497002,
+      "warmup_failed": 0,
+      "successful": 500,
+      "failed": 0,
+      "handshakes_per_second": 1020.0053714665252
+    },
+    {
+      "run": 9,
+      "order": 1,
+      "group": "X25519MLKEM768",
+      "elapsed_ms": 485.631891012,
+      "warmup_failed": 0,
+      "successful": 500,
+      "failed": 0,
+      "handshakes_per_second": 1029.5864197840438
+    },
+    {
+      "run": 9,
+      "order": 2,
+      "group": "X25519",
+      "elapsed_ms": 354.968593001,
+      "warmup_failed": 0,
+      "successful": 500,
+      "failed": 0,
+      "handshakes_per_second": 1408.5753214752478
+    },
+    {
+      "run": 10,
+      "order": 1,
+      "group": "X25519",
+      "elapsed_ms": 362.128196001,
+      "warmup_failed": 0,
+      "successful": 500,
+      "failed": 0,
+      "handshakes_per_second": 1380.726509345379
+    },
+    {
+      "run": 10,
+      "order": 2,
+      "group": "X25519MLKEM768",
+      "elapsed_ms": 437.341736019,
+      "warmup_failed": 0,
+      "successful": 500,
+      "failed": 0,
+      "handshakes_per_second": 1143.2707167428398
+    },
+    {
+      "run": 11,
+      "order": 1,
+      "group": "X25519",
+      "elapsed_ms": 366.338789999,
+      "warmup_failed": 0,
+      "successful": 500,
+      "failed": 0,
+      "handshakes_per_second": 1364.856831026179
+    },
+    {
+      "run": 11,
+      "order": 2,
+      "group": "X25519MLKEM768",
+      "elapsed_ms": 435.914830983,
+      "warmup_failed": 0,
+      "successful": 500,
+      "failed": 0,
+      "handshakes_per_second": 1147.0130503990565
+    },
+    {
+      "run": 12,
+      "order": 1,
+      "group": "X25519MLKEM768",
+      "elapsed_ms": 521.290895998,
+      "warmup_failed": 0,
+      "successful": 500,
+      "failed": 0,
+      "handshakes_per_second": 959.1573607721673
+    },
+    {
+      "run": 12,
+      "order": 2,
+      "group": "X25519",
+      "elapsed_ms": 379.731988013,
+      "warmup_failed": 0,
+      "successful": 500,
+      "failed": 0,
+      "handshakes_per_second": 1316.7181480188672
+    },
+    {
+      "run": 13,
+      "order": 1,
+      "group": "X25519MLKEM768",
+      "elapsed_ms": 435.339564025,
+      "warmup_failed": 0,
+      "successful": 500,
+      "failed": 0,
+      "handshakes_per_second": 1148.5287378366713
+    },
+    {
+      "run": 13,
+      "order": 2,
+      "group": "X25519",
+      "elapsed_ms": 342.800639033,
+      "warmup_failed": 0,
+      "successful": 500,
+      "failed": 0,
+      "handshakes_per_second": 1458.5737103945921
+    },
+    {
+      "run": 14,
+      "order": 1,
+      "group": "X25519",
+      "elapsed_ms": 502.087542951,
+      "warmup_failed": 0,
+      "successful": 500,
+      "failed": 0,
+      "handshakes_per_second": 995.842272965526
+    },
+    {
+      "run": 14,
+      "order": 2,
+      "group": "X25519MLKEM768",
+      "elapsed_ms": 566.88665998,
+      "warmup_failed": 0,
+      "successful": 500,
+      "failed": 0,
+      "handshakes_per_second": 882.0105239690068
+    },
+    {
+      "run": 15,
+      "order": 1,
+      "group": "X25519MLKEM768",
+      "elapsed_ms": 520.544465959,
+      "warmup_failed": 0,
+      "successful": 500,
+      "failed": 0,
+      "handshakes_per_second": 960.5327358131626
+    },
+    {
+      "run": 15,
+      "order": 2,
+      "group": "X25519",
+      "elapsed_ms": 337.650211036,
+      "warmup_failed": 0,
+      "successful": 500,
+      "failed": 0,
+      "handshakes_per_second": 1480.8224122409638
+    },
+    {
+      "run": 16,
+      "order": 1,
+      "group": "X25519",
+      "elapsed_ms": 362.804804981,
+      "warmup_failed": 0,
+      "successful": 500,
+      "failed": 0,
+      "handshakes_per_second": 1378.1515380596595
+    },
+    {
+      "run": 16,
+      "order": 2,
+      "group": "X25519MLKEM768",
+      "elapsed_ms": 433.785519004,
+      "warmup_failed": 0,
+      "successful": 500,
+      "failed": 0,
+      "handshakes_per_second": 1152.6433642783484
+    },
+    {
+      "run": 17,
+      "order": 1,
+      "group": "X25519MLKEM768",
+      "elapsed_ms": 506.88667804,
+      "warmup_failed": 0,
+      "successful": 500,
+      "failed": 0,
+      "handshakes_per_second": 986.4137718777124
+    },
+    {
+      "run": 17,
+      "order": 2,
+      "group": "X25519",
+      "elapsed_ms": 362.386214018,
+      "warmup_failed": 0,
+      "successful": 500,
+      "failed": 0,
+      "handshakes_per_second": 1379.7434357565396
+    },
+    {
+      "run": 18,
+      "order": 1,
+      "group": "X25519",
+      "elapsed_ms": 392.637214005,
+      "warmup_failed": 0,
+      "successful": 500,
+      "failed": 0,
+      "handshakes_per_second": 1273.440168597042
+    },
+    {
+      "run": 18,
+      "order": 2,
+      "group": "X25519MLKEM768",
+      "elapsed_ms": 470.638179004,
+      "warmup_failed": 0,
+      "successful": 500,
+      "failed": 0,
+      "handshakes_per_second": 1062.3872484338983
+    },
+    {
+      "run": 19,
+      "order": 1,
+      "group": "X25519",
+      "elapsed_ms": 409.529843032,
+      "warmup_failed": 0,
+      "successful": 500,
+      "failed": 0,
+      "handshakes_per_second": 1220.9122448762075
+    },
+    {
+      "run": 19,
+      "order": 2,
+      "group": "X25519MLKEM768",
+      "elapsed_ms": 527.836108983,
+      "warmup_failed": 0,
+      "successful": 500,
+      "failed": 0,
+      "handshakes_per_second": 947.2637273023386
+    },
+    {
+      "run": 20,
+      "order": 1,
+      "group": "X25519MLKEM768",
+      "elapsed_ms": 520.903925002,
+      "warmup_failed": 0,
+      "successful": 500,
+      "failed": 0,
+      "handshakes_per_second": 959.8699030691316
+    },
+    {
+      "run": 20,
+      "order": 2,
+      "group": "X25519",
+      "elapsed_ms": 398.446738005,
+      "warmup_failed": 0,
+      "successful": 500,
+      "failed": 0,
+      "handshakes_per_second": 1254.872865827617
+    },
+    {
+      "run": 21,
+      "order": 1,
+      "group": "X25519MLKEM768",
+      "elapsed_ms": 539.566085994,
+      "warmup_failed": 0,
+      "successful": 500,
+      "failed": 0,
+      "handshakes_per_second": 926.6705469060189
+    },
+    {
+      "run": 21,
+      "order": 2,
+      "group": "X25519",
+      "elapsed_ms": 472.439280987,
+      "warmup_failed": 0,
+      "successful": 500,
+      "failed": 0,
+      "handshakes_per_second": 1058.3370607021104
+    },
+    {
+      "run": 22,
+      "order": 1,
+      "group": "X25519",
+      "elapsed_ms": 368.967766047,
+      "warmup_failed": 0,
+      "successful": 500,
+      "failed": 0,
+      "handshakes_per_second": 1355.131927530788
+    },
+    {
+      "run": 22,
+      "order": 2,
+      "group": "X25519MLKEM768",
+      "elapsed_ms": 464.819108009,
+      "warmup_failed": 0,
+      "successful": 500,
+      "failed": 0,
+      "handshakes_per_second": 1075.687275726881
+    },
+    {
+      "run": 23,
+      "order": 1,
+      "group": "X25519MLKEM768",
+      "elapsed_ms": 506.573727012,
+      "warmup_failed": 0,
+      "successful": 500,
+      "failed": 0,
+      "handshakes_per_second": 987.0231584042567
+    },
+    {
+      "run": 23,
+      "order": 2,
+      "group": "X25519",
+      "elapsed_ms": 417.026482999,
+      "warmup_failed": 0,
+      "successful": 500,
+      "failed": 0,
+      "handshakes_per_second": 1198.9646230721492
+    },
+    {
+      "run": 24,
+      "order": 1,
+      "group": "X25519",
+      "elapsed_ms": 358.005780041,
+      "warmup_failed": 0,
+      "successful": 500,
+      "failed": 0,
+      "handshakes_per_second": 1396.6254956630544
+    },
+    {
+      "run": 24,
+      "order": 2,
+      "group": "X25519MLKEM768",
+      "elapsed_ms": 582.083456039,
+      "warmup_failed": 0,
+      "successful": 500,
+      "failed": 0,
+      "handshakes_per_second": 858.98335507151
+    }
+  ],
+  "certificate_sha256": "907a43129569d50a346a0811b2b44bda64a2fb09606fc210ca7b8baaef4895c0"
+}
