@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you use this software in your research, please cite it using this metadata."
+title: "Post-Quantum Cryptography Lab"
+type: software
+authors:
+  - family-names: Kavinsky
+    given-names: Fernando
+    alias: zzFernando
+repository-code: "https://github.com/zzFernando/post-quantum-lab"
+license: MIT
