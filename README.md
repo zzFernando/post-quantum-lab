@@ -48,6 +48,10 @@ The image installs the locked Python dependencies at build time. The base images
 
 Results generated on your machine are ignored by Git. See the [experimental methodology](docs/methodology.md) for timing boundaries and interpretation, the [roadmap](docs/roadmap.md) for planned work, and [CITATION.cff](CITATION.cff) for citation metadata. The source is distributed under the [MIT license](LICENSE).
 
+## Interactive results
+
+A static page presents the v0.1 audit data with latency histograms and ECDFs, the paired rounds and the effect table: <https://kavinsky.net/post-quantum-lab>. Its source is in `web/`. `npm run data` aggregates `docs/data/v0.1` into `web/src/data.json` with the same estimators as `make analyze`, and `npm run build` produces the page. The page reports measurements only and carries the limitations of the audit.
+
 ## Audit results
 
 The [v0.1 audit](docs/audit-v0.1.md) reports the absolute and relative effects, confidence intervals, and data regeneration commands. The benchmark measures one sequential connection stream on a single machine. Network RTT, packet loss, production certificate chains and concurrent load can change the observed cost.

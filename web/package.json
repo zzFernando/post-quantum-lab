@@ -1,0 +1,16 @@
+{
+  "name": "pqlab-web",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "data": "python3 -I scripts/build-data.py",
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "sync": "npm run build && rm -rf ../../kavinsky.net/public/post-quantum-lab && cp -R dist ../../kavinsky.net/public/post-quantum-lab"
+  },
+  "devDependencies": {
+    "vite": "^7.0.0"
+  }
+}
